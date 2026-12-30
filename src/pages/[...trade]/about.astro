@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Crane from '../../components/Crane.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import { site } from '../../data/site';
+import { tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const rules = [
+  ['The price comes first', 'You see a written number and agree to it before we pick up a tool. If something changes, we stop and ask.'],
+  ['We show you the problem', 'Camera footage, the worn part, the reading on the gauge. You decide with the same facts we have.'],
+  ['Repair before replace', 'If a small part will do the job, that is what we recommend, and we tell you how long to expect it to last.'],
+  ['Your home stays clean', 'Floor covers down, boot covers on, old parts and packaging gone when we leave.'],
+];
+const crew = [
+  ['Dana Whitlock', 'Plumbing lead', 'Master plumber. Has a soft spot for old houses and impossible crawlspaces.'],
+  ['Sam Okafor', 'HVAC lead', 'Runs the load calculations and most of the 2 am no-heat calls.'],
+  ['Rosa Jimenez', 'Drains and sewer', 'Drives the camera. Can find a root in a clay pipe from the kitchen.'],
+  ['Theo Lindqvist', 'HVAC technician', 'Ducts, airflow and the bedroom that never cools down.'],
+  ['Mai Tran', 'Plumbing technician', 'Water heaters, repipes and tidy solder joints.'],
+  ['Jo Becker', 'Dispatch', 'The voice on the phone. Will talk you through the shut-off valve.'],
+];
+---
+<Base trade={trade} path="/about/" title={`About us | ${site.name}`} description="A Lincoln plumbing and HVAC crew, on call since 2009.">
+  <PageHead title="One Lincoln crew for water, heat and air" text={`Redcrest has looked after homes and small businesses around Lincoln since ${site.founded}.`} />
+  <section class="band story">
+    <div class="wrap">
+      <div class="pic"><Crane /></div>
+      <div>
+        <h2>How we started</h2>
+        <p>Redcrest began in {site.founded} with one van, two friends and a list of neighbors with old pipes. Plumbing came first. Customers kept asking who we trusted with their furnace, so in 2014 we brought heating and cooling in-house.</p>
+        <p>The name comes from the sandhill crane. Hundreds of thousands of them stop along the Platte River each spring, and each adult wears a patch of red above the eye. They come back every year. So do our customers.</p>
+        <p>Its two legs became our two lines: red for hot, blue for cold. You’ll find them on our vans, on our shirts and all over this site. Red means call us now. Blue means plan it with us.</p>
+        <QuoteBtn trade={trade} />
+      </div>
+    </div>
+  </section>
+  <section class="band cold"><div class="wrap"><div class="head"><div><h2>How we work</h2></div></div><ul class="rules">{rules.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div></section>
+  <section class="band"><div class="wrap"><div class="head"><div><h2>The crew</h2><p class="lede">Six people, all local. Whoever you speak to can reach whoever is coming.</p></div></div>
+    <ul class="crew">{crew.map(([n, r, d]) => <li><h3>{n}</h3><p class="role">{r}</p><p>{d}</p></li>)}</ul></div></section>
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  .story .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .pic { background: radial-gradient(circle at 28% 66%, #ff5a47 0 25%, #6f97f2 25.300% 42%, #3f6ce4 42.300% 62%, var(--blue) 62.300%); border-radius: 28px; overflow: clip; aspect-ratio: 4 / 5; display: grid; place-items: end center; } .pic :global(.crane) { height: 94%; width: auto; align-self: end; }
+  .story p { margin: 18px 0; font-size: 1.125rem; } .story :global(.btn) { margin-top: 8px; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(28px, 6vw, 88px); } .rules h3 { font-size: 1.600rem; margin-bottom: 8px; color: var(--blue); }
+  .crew { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; } .crew li { border-top: 2px solid var(--rule); padding: 22px 0 30px; } .crew h3 { font-size: 1.500rem; } .role { font-weight: 600; color: var(--red); margin: 2px 0 8px; }
+  @media (max-width: 860px) { .story .wrap { grid-template-columns: 1fr; } .pic { aspect-ratio: 1; } .crew { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .rules, .crew { grid-template-columns: 1fr; } }
+</style>

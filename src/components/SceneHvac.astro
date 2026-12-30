@@ -1,0 +1,67 @@
+---
+const { name } = Astro.props;
+const n = (k: number) => Array.from({ length: k }, (_, i) => i);
+---
+{name === 'furnace' && <>
+  <rect width="480" height="360" fill="#ffd1c9" /><rect y="296" width="480" height="64" fill="#e23a2e" /><path d="M130 316h260l80 26H190z" fill="#b32317" />
+  <path d="M0 26h190v64H0z" fill="#dbe5ff" /><path d="M0 70h190v20H0z" fill="#a9c0fa" /><path d="M60 26v64M124 26v64" stroke="#7d9cee" stroke-width="5" /><path d="M150 26h160v64H150z" fill="#fff" /><path d="M270 26h40v64h-40z" fill="#cfdcff" />
+  <path d="M140 90h180v224H140z" fill="#1d46c9" /><path d="M270 90h50v224h-50z" fill="#14297a" /><rect x="156" y="108" width="126" height="82" rx="6" fill="#0d1c52" />
+  <path d="M172 180c-8-20 8-26 8-44 14 12 18 28 12 44zM206 180c-8-20 8-30 8-50 16 14 20 34 12 50zM242 180c-8-20 8-26 8-44 14 12 18 28 12 44z" fill="#e23a2e" /><path d="M178 180c-2-10 4-12 4-22 8 8 8 16 6 22zM213 180c-2-10 4-14 4-24 8 8 8 18 6 24zM248 180c-2-10 4-12 4-22 8 8 8 16 6 22z" fill="#fff" />
+  <path d="M160 214h100M160 230h100M160 246h100M160 262h100" stroke="#6f97f2" stroke-width="7" stroke-linecap="round" /><circle cx="294" cy="290" r="7" fill="#e23a2e" />
+  <path d="M320 130h62V0" fill="none" stroke="#fff" stroke-width="28" /><path d="M320 138h70V0" fill="none" stroke="#cfdcff" stroke-width="10" /><path d="M480 220h-88v40h-72" fill="none" stroke="#b32317" stroke-width="13" /><rect x="412" y="206" width="28" height="28" rx="5" fill="#fff" /><path d="M426 206v-18" stroke="#14297a" stroke-width="9" stroke-linecap="round" />
+</>}
+{name === 'condenser' && <>
+  <rect width="480" height="360" fill="#a9c4ff" />{n(7).map((i) => <path d={`M0 ${i * 40}h480v36H0z`} fill="#fff" />)}
+  <rect x="42" y="34" width="110" height="122" fill="#1d46c9" /><path d="M54 46h86v44H54zM54 98h86v46H54z" fill="#a9c4ff" /><path d="M54 90l50-44h22L54 112z" fill="#fff" />
+  <rect y="264" width="480" height="96" fill="#1d46c9" /><path d="M0 264l14-20 12 20 14-26 14 26 12-16 12 16zM400 264l14-24 12 24 14-18 14 18 12-26 14 26z" fill="#14297a" /><path d="M140 300h270l26 26H116z" fill="#dbe5ff" /><path d="M116 326h320v10H116z" fill="#a9c0fa" />
+  <path d="M400 0v232h-34" fill="none" stroke="#14297a" stroke-width="18" /><path d="M430 0v262h-60" fill="none" stroke="#e23a2e" stroke-width="10" />
+  <rect x="164" y="128" width="212" height="180" rx="12" fill="#14297a" />{n(9).map((i) => <path d={`M180 ${156 + i * 16}h180`} stroke="#6f97f2" stroke-width="6" />)}<path d="M322 128h42a12 12 0 0 1 12 12v156a12 12 0 0 1-12 12h-42z" fill="#0d1c52" opacity=".45" />
+  <ellipse cx="270" cy="128" rx="106" ry="26" fill="#3a66dc" /><ellipse cx="270" cy="126" rx="82" ry="17" fill="#0d1c52" /><path d="M270 126c-16-16-46-16-60-8 12 14 40 14 60 8zM270 126c16 16 46 16 60 8-12-14-40-14-60-8zM270 126c22-6 34-14 26-17-14-2-24 4-26 17zM270 126c-22 6-34 14-26 17 14 2 24-4 26-17z" fill="#fff" /><ellipse cx="270" cy="126" rx="10" ry="5" fill="#e23a2e" />
+  <rect x="242" y="218" width="56" height="26" rx="4" fill="#e23a2e" /><path d="M252 231h36" stroke="#fff" stroke-width="5" />
+</>}
+{name === 'minisplit' && <>
+  <rect width="480" height="360" fill="#e23a2e" /><path d="M0 0h480L390 80H90z" fill="#b32317" /><path d="M0 0v360h54L90 80z" fill="#c92b20" />
+  <rect x="124" y="92" width="246" height="76" rx="16" fill="#fff" /><path d="M124 140h246v12a16 16 0 0 1-16 16H140a16 16 0 0 1-16-16z" fill="#dbe5ff" /><path d="M146 156h202" stroke="#14297a" stroke-width="8" stroke-linecap="round" /><circle cx="342" cy="120" r="5" fill="#1d46c9" />
+  <path d="M160 182c0 24-22 28-22 54M214 182c0 26-16 34-16 64M270 182c0 26 10 34 10 64M330 182c0 24 22 28 22 54" fill="none" stroke="#cfe0ff" stroke-width="9" stroke-linecap="round" />
+  <rect y="316" width="480" height="44" fill="#14297a" /><path d="M150 262a22 22 0 0 1 22-22h150a22 22 0 0 1 22 22v30H150z" fill="#1d46c9" /><path d="M126 284a18 18 0 0 1 36 0v6h170v-6a18 18 0 0 1 36 0v40H126z" fill="#3a66dc" /><path d="M138 324h12v12h-12zM344 324h12v12h-12z" fill="#fff" /><path d="M196 250l34 6-8 34-34-6z" fill="#fff" />
+  <path d="M428 326V210" stroke="#fff" stroke-width="7" /><path d="M400 214l12-44h32l12 44z" fill="#ffd1c9" /><path d="M410 326h36v8h-36z" fill="#fff" /><path d="M66 326v-30h30v30z" fill="#fff" /><path d="M80 296c-26-20-24-52-14-70 14 20 20 44 14 70zM82 296c4-32 18-46 32-52 0 24-10 44-32 52z" fill="#14297a" />
+</>}
+{name === 'ducts' && <>
+  <rect width="480" height="360" fill="#14297a" />{n(7).map((i) => <path d={`M${i * 80 - 10} 0h22v360h-22z`} fill="#1a3591" />)}
+  <path d="M0 74h300v96H0z" fill="#fff" /><path d="M0 142h300v28H0z" fill="#b5c8f8" /><path d="M300 74c70 0 110 40 110 110v176h-96V184c0-10-4-14-14-14z" fill="#dbe5ff" /><path d="M300 142c30 0 42 12 42 42v176h-28V184c0-10-4-14-14-14z" fill="#a9c0fa" />
+  <path d="M96 66h16v112H96zM216 66h16v112h-16zM306 258h112v16H306z" fill="#7d9cee" />
+  <path d="M150 170v60a30 30 0 0 1-30 30H0" fill="none" stroke="#e23a2e" stroke-width="46" /><path d="M160 170v60a40 40 0 0 1-40 40H0" fill="none" stroke="#b32317" stroke-width="16" /><path d="M122 176h56M90 232v56M40 232v56" stroke="#fff" stroke-width="8" />
+  <path d="M250 74V0" stroke="#2f63e0" stroke-width="46" /><path d="M262 74V0" stroke="#1d46c9" stroke-width="16" /><path d="M222 60h56" stroke="#fff" stroke-width="8" />
+  <path d="M20 108h44m-12-12l12 12-12 12M140 108h44m-12-12l12 12-12 12" fill="none" stroke="#1d46c9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M362 296v32m-12-12l12 12 12-12" fill="none" stroke="#1d46c9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+</>}
+{name === 'thermostat' && <>
+  <rect width="480" height="360" fill="#1d46c9" /><path d="M0 0h480v360z" fill="#e23a2e" />
+  <circle cx="246" cy="188" r="134" fill="#0d1c52" opacity=".28" /><circle cx="240" cy="180" r="134" fill="#fff" /><path d="M240 46a134 134 0 0 1 0 268 134 134 0 0 0 94-134 134 134 0 0 0-94-134z" fill="#dbe5ff" /><circle cx="240" cy="180" r="106" fill="#0d1c52" />
+  {n(31).map((i) => <path d="M240 90v14" stroke={i < 13 ? '#6f9bff' : i < 20 ? '#ff6d5c' : '#33447f'} stroke-width="4" stroke-linecap="round" transform={`rotate(${-135 + i * 9} 240 180)`} />)}
+  <text x="240" y="204" text-anchor="middle" font-family="Funnel Display Variable, sans-serif" font-weight="700" font-size="74" fill="#fff">70</text><path d="M232 226h16" stroke="#ff6d5c" stroke-width="6" stroke-linecap="round" /><path d="M240 240c8 9 11 13 11 18a11 11 0 0 1-22 0c0-5 3-9 11-18z" fill="#ff6d5c" />
+</>}
+{name === 'rooftop' && <>
+  <rect width="480" height="360" fill="#6f97f2" /><circle cx="96" cy="82" r="42" fill="#fff" /><path d="M0 210h56v-60h50v34h54v-70h44v96h70v-46h60v40h52v-76h50v60h44v150H0z" fill="#3a66dc" />
+  <path d="M250 0v64" stroke="#0d1c52" stroke-width="6" /><path d="M250 58l-84 50M250 58l84 50" stroke="#0d1c52" stroke-width="5" /><circle cx="250" cy="58" r="10" fill="#e23a2e" />
+  <path d="M134 106h232v124H134z" fill="#fff" /><path d="M300 106h66v124h-66z" fill="#cfdcff" /><rect x="124" y="98" width="252" height="16" rx="4" fill="#e23a2e" /><path d="M152 134h60M152 150h60M152 166h60M152 182h60M152 198h60" stroke="#1d46c9" stroke-width="8" /><circle cx="258" cy="170" r="34" fill="#14297a" /><path d="M258 170c-4-18 6-28 16-28 4 14-4 24-16 28zM258 170c18-4 28 6 28 16-14 4-24-4-28-16zM258 170c4 18-6 28-16 28-4-14 4-24 16-28zM258 170c-18 4-28-6-28-16 14-4 24 4 28 16z" fill="#fff" /><path d="M314 134h38v70h-38z" fill="#a9c0fa" />
+  <path d="M0 280h480v80H0z" fill="#b32317" /><path d="M0 268h480v18H0z" fill="#fff" />{n(6).map((i) => <path d={`M${20 + i * 84} 302h64v18H${20 + i * 84}zM${-22 + i * 84} 328h64v18H${-22 + i * 84}z`} fill="#e23a2e" />)}<path d="M156 252h188v18H156z" fill="#14297a" />
+</>}
+{name === 'geo' && <>
+  <rect width="480" height="360" fill="#cfe0ff" /><path d="M0 116c90-34 170-20 260-14s150-14 220-24v90H0z" fill="#6f97f2" /><path d="M286 130V74l54-40 54 40v56z" fill="#fff" /><path d="M340 34l54 40v56h-30V52z" fill="#dbe5ff" /><path d="M272 82l68-52 68 52-8 11-60-46-60 46z" fill="#e23a2e" /><rect x="318" y="88" width="26" height="42" fill="#1d46c9" />
+  <path d="M96 128V40" stroke="#14297a" stroke-width="7" /><path d="M96 40l-34-14 30 22zM96 40l36-8-34 16zM96 40l-2 38 8-34z" fill="#14297a" /><circle cx="96" cy="40" r="6" fill="#e23a2e" />
+  <rect y="126" width="480" height="234" fill="#14297a" /><rect y="126" width="480" height="14" fill="#3a66dc" /><path d="M0 200h480v60H0z" fill="#1a3591" />
+  <path d="M368 126v60H40" fill="none" stroke="#e23a2e" stroke-width="13" stroke-linejoin="round" /><path d="M392 126v34" stroke="#6f9bff" stroke-width="13" />
+  {n(4).map((i) => <><path d={`M${54 + i * 84} 186v118a20 20 0 0 0 20 20`} fill="none" stroke="#e23a2e" stroke-width="12" /><path d={`M${74 + i * 84} 324a20 20 0 0 0 20-20V160`} fill="none" stroke="#6f9bff" stroke-width="12" /></>)}<path d="M88 160h304" stroke="#6f9bff" stroke-width="13" />
+</>}
+{name === 'filter' && <>
+  <rect width="480" height="360" fill="#3a66dc" /><path d="M0 60h480v240H0z" fill="#fff" /><path d="M0 250h480v50H0z" fill="#cfdcff" /><path d="M0 52h480v14H0zM0 294h480v14H0z" fill="#14297a" />
+  <g fill="#e23a2e"><circle cx="40" cy="116" r="8" /><circle cx="84" cy="170" r="11" /><circle cx="50" cy="226" r="6" /><circle cx="110" cy="112" r="5" /><circle cx="112" cy="236" r="9" /><circle cx="22" cy="176" r="5" /><circle cx="138" cy="152" r="7" /></g>
+  <rect x="172" y="22" width="126" height="316" rx="6" fill="#14297a" /><rect x="186" y="38" width="98" height="284" fill="#ffd1c9" />{n(12).map((i) => <path d={`M186 ${38 + i * 24}l98 12-98 12z`} fill="#fff" />)}<path d="M186 38h98v284h-98z" fill="none" stroke="#e23a2e" stroke-width="10" />
+  <path d="M322 122h114m-18-18l18 18-18 18M322 184h136m-18-18l18 18-18 18M322 246h114m-18-18l18 18-18 18" fill="none" stroke="#1d46c9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+</>}
+{name === 'register' && <>
+  <rect width="480" height="360" fill="#e23a2e" />{n(6).map((i) => <path d={`M0 ${i * 62}h480`} stroke="#b32317" stroke-width="5" />)}<path d="M120 0v62M330 62v62M90 124v62M400 186v62M200 248v62M380 310v50" stroke="#b32317" stroke-width="5" />
+  <rect x="80" y="70" width="330" height="232" rx="14" fill="#8f1a10" /><rect x="72" y="60" width="330" height="232" rx="14" fill="#fff" /><rect x="96" y="84" width="282" height="184" rx="4" fill="#0d1c52" />
+  {n(3).map((r) => n(5).map((c) => <g transform={`translate(${124 + c * 56.500} ${115 + r * 61})`}><path d="M0-29L28 0 0 30-28 0z" fill="none" stroke="#fff" stroke-width="7" /><path d="M0-14L13 0 0 14-13 0z" fill={(r + c) % 2 ? '#e23a2e' : '#6f9bff'} /></g>))}
+  <g fill="#a9c0fa"><circle cx="84" cy="72" r="5" /><circle cx="390" cy="72" r="5" /><circle cx="84" cy="280" r="5" /><circle cx="390" cy="280" r="5" /></g>
+</>}

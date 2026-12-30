@@ -1,0 +1,11 @@
+---
+const { id, label, type = 'text', hint, required = true, options, rows, ...rest } = Astro.props;
+---
+<div class="field">
+  <label for={id}>{label}{!required && <span> (optional)</span>}</label>
+  {hint && <p class="hint" id={`${id}-h`}>{hint}</p>}
+  {options ? <select id={id} name={id} required={required} aria-describedby={`${id}-e`} {...rest}><option value="">Choose one</option>{options.map((o: any) => <option value={o.id ?? o}>{o.name ?? o}</option>)}</select>
+    : rows ? <textarea id={id} name={id} rows={rows} required={required} aria-describedby={`${id}-e`} {...rest}></textarea>
+    : <input id={id} name={id} type={type} required={required} aria-describedby={`${id}-e`} {...rest} />}
+  <p class="err" id={`${id}-e`} hidden></p>
+</div>

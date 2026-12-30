@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site, towns } from '../data/site';
+import { asset, type TradeKey } from '../data/trades';
+
+interface Props { title: string; description: string; trade: TradeKey; path: string }
+const { title, description, trade, path } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': trade === 'hvac' ? 'HVACBusiness' : 'Plumber',
+  name: site.name, telephone: site.phone, email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+  areaServed: towns,
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Fictional business: keep it out of search results. Remove for a live client. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#14297a" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header trade={trade} path={path} />
+    <main id="main"><slot /></main>
+    <Footer trade={trade} />
+    <MobileBar trade={trade} />
+  </body>
+</html>

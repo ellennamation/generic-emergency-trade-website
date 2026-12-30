@@ -1,0 +1,30 @@
+---
+// HVAC only: the two seasonal visits.
+import QuoteBtn from './QuoteBtn.astro';
+import Icon from './Icon.astro';
+const visits = [
+  { k: 'cool', when: 'April and May', title: 'Cooling tune-up', items: ['Clean the outdoor coil', 'Check refrigerant charge', 'Test capacitor and fan motor', 'Clear the condensate drain'] },
+  { k: 'heat', when: 'September and October', title: 'Heating tune-up', items: ['Inspect the heat exchanger', 'Clean the burners and flame sensor', 'Test for carbon monoxide', 'Check airflow and filter'] },
+];
+---
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Two visits a year keep the emergencies away</h2><p class="lede">Most no-heat and no-cool calls start as something small. We look for it before the weather does.</p></div><QuoteBtn trade="hvac" service="tune-up" label="Ask about a tune-up" /></div>
+    <div class="two">{visits.map((v) => <section class={v.k}>
+      <p>{v.when}</p><h3>{v.title}</h3><ul>{v.items.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+      <svg viewBox="0 0 200 200" aria-hidden="true">{v.k === 'cool'
+        ? <g stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none">{[0, 60, 120, 180, 240, 300].map((a) => <path d="M100 100V22M100 50l-20-18M100 50l20-18" transform={`rotate(${a} 100 100)`} />)}</g>
+        : <><path d="M104 10c50 42 68 74 68 110a72 72 0 0 1-144 0c0-30 18-48 30-66 6 16 14 24 24 28 6-26 6-46 22-72z" fill="#fff" /><path d="M102 98c24 20 32 34 32 50a34 34 0 0 1-68 0c0-16 10-26 36-50z" fill="#d62f24" /></>}</svg>
+    </section>)}</div>
+  </div>
+</section>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .two section { position: relative; overflow: clip; color: #fff; border-radius: 28px; padding: clamp(24px, 3vw, 44px); }
+  .cool { background: var(--blue); } .heat { background: var(--red); }
+  h3 { font-size: 2rem; margin: 4px 0 20px; }
+  li { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 1.125rem; position: relative; z-index: 1; max-width: 20em; }
+  li :global(svg) { flex: none; }
+  section > svg { position: absolute; right: -34px; top: -34px; width: 210px; opacity: 0.220; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>

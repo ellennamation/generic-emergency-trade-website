@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../data/site';
+import { tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+---
+<Base trade={trade} path="/privacy/" title={`Privacy | ${site.name}`} description="What this sample site does and does not collect.">
+  <PageHead title="Privacy" text="Short, because there isn’t much to say." />
+  <section class="band"><div class="wrap copy">
+    <h2>This sample site</h2><p>{site.name} is a fictional company. The quote and contact forms check what you type and then show a thank-you message. Nothing is sent or stored, and the site sets no cookies of its own.</p>
+    <h2>The map</h2><p>The contact page loads a map from Google, which may set its own cookies and see your IP address.</p>
+    <h2>On a live site</h2><p>This page would explain what the business collects through its forms, who can see it, how long it is kept and how to have it deleted.</p>
+  </div></section>
+</Base>
+<style> .copy { max-width: 44rem; margin-inline: max(var(--gutter), (100vw - 1240px) / 2) auto; } h2 { font-size: 1.700rem; margin: 34px 0 10px; } h2:first-child { margin-top: 0; } </style>

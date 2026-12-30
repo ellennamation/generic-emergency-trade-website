@@ -1,0 +1,48 @@
+---
+// Mock of an embedded Google Reviews widget. Swap for a Places API feed on a live site.
+import Stars from './Stars.astro';
+import Google from './Google.astro';
+import Icon from './Icon.astro';
+import ReviewCard from './ReviewCard.astro';
+import { site } from '../data/site';
+import { getTrade, link } from '../data/trades';
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<div class="gw">
+  <div class="sum">
+    <Google size={40} />
+    <div><p class="ttl">Google reviews</p><p class="score"><b>{site.rating}</b><Stars value={site.rating} size={22} /><span>{site.reviewCount} reviews</span></p></div>
+    <div class="nav"><button type="button" data-d="-1" aria-label="Previous reviews"><Icon name="prev" /></button><button type="button" data-d="1" aria-label="Next reviews"><Icon name="next" /></button></div>
+  </div>
+  <div class="track" tabindex="0" role="region" aria-label={`Customer reviews, ${t.label}`}>
+    {t.reviews.slice(0, 7).map((r) => <ReviewCard r={r} />)}
+  </div>
+  <p class="foot"><a class="more" href={link(t, '/reviews/')}>Read all {t.label === 'HVAC' ? 'HVAC' : 'plumbing'} reviews <Icon name="arrow" /></a><span class="small muted">Sample widget with invented reviews</span></p>
+</div>
+<script>
+  document.querySelectorAll('.gw').forEach((w) => {
+    const track = w.querySelector<HTMLElement>('.track')!;
+    const btns = [...w.querySelectorAll<HTMLButtonElement>('.nav button')];
+    const sync = () => { btns[0].disabled = track.scrollLeft < 8; btns[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const step = (track.firstElementChild as HTMLElement).offsetWidth + 18;
+      track.scrollBy({ left: Number(b.dataset.d) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', sync, { passive: true });
+    sync();
+  });
+</script>
+<style>
+  .sum { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 18px; padding: 20px 24px; }
+  .ttl { font: 600 1.125rem/1.2 var(--display); }
+  .score { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; }
+  .score b { font: 700 1.5rem/1 var(--display); }
+  .nav { margin-left: auto; display: flex; gap: 8px; }
+  .nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .nav button:disabled { background: var(--cold); color: #8a97c4; cursor: default; }
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 366px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 18px; padding-bottom: 14px; scrollbar-color: #9db3ee transparent; scrollbar-width: thin; }
+  .track > :global(*) { scroll-snap-align: start; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-top: 8px; }
+  @media (max-width: 560px) { .nav { display: none; } .sum { padding: 18px; } }
+</style>

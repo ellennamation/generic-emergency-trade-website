@@ -1,0 +1,79 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import CallBtn from './CallBtn.astro';
+import QuoteBtn from './QuoteBtn.astro';
+import { site, nav } from '../data/site';
+import { trades, getTrade, link } from '../data/trades';
+const { trade, path } = Astro.props;
+const t = getTrade(trade);
+---
+<div class="top on-blue">
+  <div class="wrap">
+    <nav class="switch" aria-label="Choose a trade" data-on={trade}>
+      <span class="thumb" aria-hidden="true"></span>
+      {trades.map((x) => <a href={link(x, path)} aria-current={x.key === trade ? 'true' : undefined}>{x.label}</a>)}
+    </nav>
+    <p>Phones answered 24 hours, every day</p>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href={link(t, '/')} aria-label={`${site.name}, home`}>
+      <Mark size={46} /><span><b>{site.short}</b><i>{site.line}</i></span>
+    </a>
+    <nav id="menu" class="main" aria-label="Main">
+      {nav.map((n) => <a href={link(t, n.href)} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="acts"><CallBtn label={site.phone} /><QuoteBtn trade={trade} /></div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sr">Menu</span><Icon name="menu" size={26} />
+    </button>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.burger')!;
+  const m = document.getElementById('menu')!;
+  const set = (open: boolean) => { b.setAttribute('aria-expanded', String(open)); m.classList.toggle('open', open); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('header.site')) set(false); });
+</script>
+<style>
+  .top { font-size: 0.9375rem; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+  .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #0c1a52; border-radius: 999px; padding: 4px; width: 236px; flex: none; }
+  .switch a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; font: 600 1rem var(--display); text-decoration: none; color: #cfdcff; border-radius: 999px; }
+  .switch a:hover { color: #fff; }
+  .switch a[aria-current] { color: var(--deep) !important; }
+  .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); background: #fff; border-radius: 999px; view-transition-name: trade-thumb; }
+  .switch[data-on='hvac'] .thumb { left: 50%; }
+  header.site { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); border-radius: 0; }
+  header.site .wrap { display: flex; align-items: center; gap: 24px; min-height: 80px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--deep); font-family: var(--display); line-height: 1; }
+  .brand b { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
+  .brand i { display: block; font-style: normal; font-weight: 600; font-size: 0.875rem; margin-top: 4px; color: var(--muted); }
+  .main { display: flex; gap: 4px; margin-left: auto; }
+  .main a { display: grid; place-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); text-decoration: none; font: 600 1rem var(--display); border-radius: 8px; }
+  .main a:hover { background: var(--cold); }
+  .main a[aria-current] { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue-line); border-radius: 0; }
+  .acts { display: flex; gap: 10px; }
+  .acts :global(.btn) { min-height: 48px; padding: 0 1.15em; font-size: 1rem; }
+  .burger { display: none; }
+  @media (max-width: 1100px) {
+    .burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: var(--cold); border-radius: 12px; color: var(--deep); cursor: pointer; }
+    .acts { margin-left: auto; }
+    .main { display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: 10px var(--gutter) 20px; border-bottom: 1px solid var(--rule); flex-direction: column; }
+    .main.open { display: flex; }
+    .main a { justify-content: start; min-height: 54px; font-size: 1.25rem; padding: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+    .main a[aria-current] { box-shadow: none; }
+  }
+  @media (max-width: 760px) {
+    header.site .wrap { min-height: 68px; }
+    .acts { display: none; }
+    .burger { margin-left: auto; }
+    .top .wrap { justify-content: center; }
+    .top p { display: none; }
+    .switch { width: 100%; }
+  }
+</style>

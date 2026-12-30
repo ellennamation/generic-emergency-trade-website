@@ -1,0 +1,10 @@
+---
+const { value = 5, size = 18 } = Astro.props;
+const pts = '10,1.500 12.600,7 18.600,7.700 14.200,11.800 15.300,17.700 10,14.800 4.700,17.700 5.800,11.800 1.400,7.700 7.400,7';
+const id = `s${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class="stars" width={size * 5} height={size} viewBox="0 0 100 20" role="img" aria-label={`${value} out of 5 stars`}>
+  <defs><clipPath id={id}><rect width={value * 20} height="20" /></clipPath></defs>
+  {[0, 1, 2, 3, 4].map((i) => <polygon points={pts} transform={`translate(${i * 20})`} fill="#d5d9e4" />)}
+  <g clip-path={`url(#${id})`}>{[0, 1, 2, 3, 4].map((i) => <polygon points={pts} transform={`translate(${i * 20})`} fill="#fbb905" />)}</g>
+</svg>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Stars from '../../components/Stars.astro';
+import Google from '../../components/Google.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import CallBtn from '../../components/CallBtn.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import { site, breakdown } from '../../data/site';
+import { getTrade, tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<Base trade={trade} path="/reviews/" title={`${t.label} reviews | ${site.name}`} description={`Rated ${site.rating} on Google from ${site.reviewCount} reviews.`}>
+  <PageHead title={`${t.label} reviews from around Lincoln`} text="What people say after the work is done and the floor is dry." />
+  <section class="band cold">
+    <div class="wrap lay">
+      <aside>
+        <Google size={40} />
+        <p class="big">{site.rating}</p><Stars value={site.rating} size={26} />
+        <p class="muted">{site.reviewCount} Google reviews across both trades</p>
+        <ul>{breakdown.map((b) => <li><span>{b.stars} star</span><i><b style={`width:${Math.max(1.500, (b.count / site.reviewCount) * 100)}%`}></b></i><span>{b.count}</span></li>)}</ul>
+        <QuoteBtn trade={trade} /><CallBtn />
+        <p class="small muted">Reviews are invented for this portfolio sample.</p>
+      </aside>
+      <div>
+        <div class="chips" role="group" aria-label="Filter reviews"><button class="chip" type="button" aria-pressed="true" data-f="">All</button>{t.topics.map((c) => <button class="chip" type="button" aria-pressed="false" data-f={c}>{c}</button>)}</div>
+        <p class="sr" role="status" id="count"></p>
+        <div class="list">{t.reviews.map((r) => <ReviewCard r={r} reply />)}</div>
+      </div>
+    </div>
+  </section>
+  <PipeCta trade={trade} />
+</Base>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.list .rev')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    cards.forEach((i) => { i.hidden = !!c.dataset.f && i.dataset.topic !== c.dataset.f; });
+    document.getElementById('count')!.textContent = `${cards.filter((i) => !i.hidden).length} reviews shown`;
+  }));
+</script>
+<style>
+  .lay { display: grid; grid-template-columns: 340px 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  aside { background: #fff; border-radius: 26px; padding: 30px; display: grid; gap: 12px; position: sticky; top: 104px; }
+  .big { font: 700 4.500rem/1 var(--display); letter-spacing: -0.040em; }
+  aside li { display: grid; grid-template-columns: 48px 1fr 32px; gap: 10px; align-items: center; font-size: 0.9375rem; padding: 3px 0; } aside li span:last-child { text-align: right; }
+  aside i { height: 10px; border-radius: 10px; background: #e3e6ef; overflow: clip; } aside i b { display: block; height: 100%; background: #fbb905; border-radius: 10px; }
+  .list { columns: 2; column-gap: 18px; margin-top: 22px; } .list > :global(*) { break-inside: avoid; margin-bottom: 18px; }
+  @media (max-width: 1100px) { .list { columns: 1; } }
+  @media (max-width: 860px) { .lay { grid-template-columns: 1fr; } aside { position: static; } }
+</style>

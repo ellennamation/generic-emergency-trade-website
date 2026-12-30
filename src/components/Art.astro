@@ -1,0 +1,5 @@
+---
+import Scene from './Scene.astro';
+const { scene, photo, alt } = Astro.props;
+---
+{photo ? <img src={photo} alt={alt} loading="lazy" /> : <Scene name={scene} label={alt} />}

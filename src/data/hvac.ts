@@ -1,0 +1,92 @@
+import type { Trade } from './types';
+
+// Reviews and jobs are invented for a portfolio sample.
+export const hvac: Trade = {
+  key: 'hvac',
+  label: 'HVAC',
+  path: '/hvac',
+  noun: 'technician',
+  hero: {
+    title: 'Emergency heating and cooling in Lincoln, day and night',
+    text: 'A licensed technician answers the phone 24 hours a day. Call when the heat or the air goes out, or send us the details of a planned install.',
+  },
+  hotTitle: 'It can’t wait',
+  coldTitle: 'You’re planning ahead',
+  servicesIntro: 'Nebraska swings from below zero to a hundred degrees. We keep the inside of your house out of it.',
+  galleryIntro: 'Recent heating and cooling work around Lincoln, from January no-heat calls to full system installs.',
+  jobCats: ['Emergency', 'Heating', 'Cooling', 'Air and ducts'],
+  topics: ['Emergency', 'Heating', 'Cooling', 'Air and ducts'],
+  question: { name: 'system', label: 'How old is your system?', options: ['Under 10 years', '10 to 15 years', 'Over 15 years', 'Not sure'] },
+  placeholder: 'For example: furnace starts, runs for a minute, then shuts off',
+  services: [
+    {
+      id: 'no-heat', name: 'No heat', line: 'hot', scene: 'furnace',
+      short: 'The furnace is silent, blowing cold, or keeps shutting itself off.',
+      body: 'In a hard freeze, no heat soon becomes burst pipes. We carry igniters, flame sensors, blower motors and control boards for the common brands.',
+      includes: ['Gas and electric furnace repair', 'Heat pump and boiler repair', 'Heat exchanger inspection'],
+    },
+    {
+      id: 'no-cooling', name: 'Air conditioner not cooling', line: 'hot', scene: 'condenser',
+      short: 'Warm air from the vents, ice on the lines, a unit that hums and stalls.',
+      body: 'We check the refrigerant charge, capacitor, coil and airflow before we recommend anything. Many no-cool calls turn out to be one small part.',
+      includes: ['Capacitor and fan motor replacement', 'Refrigerant leak repair', 'Coil cleaning and thawing'],
+    },
+    {
+      id: 'thermostat', name: 'Thermostat and control faults', line: 'hot', scene: 'thermostat',
+      short: 'A blank screen, a system that never stops, rooms that never match the setting.',
+      body: 'We trace the fault from the thermostat to the control board, so you replace the part that failed and nothing else.',
+      includes: ['Thermostat repair and replacement', 'Wiring and control board diagnosis', 'Smart thermostat setup'],
+    },
+    {
+      id: 'strange-noise', name: 'Burning smells and loud noises', line: 'hot', scene: 'filter',
+      short: 'Banging, screeching, or a hot electrical smell from the vents.',
+      body: 'Switch the system off and call us. If you smell gas or a carbon monoxide alarm sounds, get everyone outside first and call 911 from there.',
+      includes: ['Blower and bearing repair', 'Electrical safety check', 'Carbon monoxide testing'],
+    },
+    {
+      id: 'furnace-ac', name: 'Furnace and AC replacement', line: 'cold', scene: 'rooftop',
+      short: 'A new system sized to your house by calculation, not by guess.',
+      body: 'We run a load calculation, check your ducts and quote good, better and best options side by side. Removal of the old equipment is included.',
+      includes: ['Load calculation for every install', 'Gas, electric and dual-fuel systems', 'Homes and light commercial'],
+    },
+    {
+      id: 'heat-pumps', name: 'Heat pumps and mini-splits', line: 'cold', scene: 'minisplit',
+      short: 'Heating and cooling from one unit, with or without ducts.',
+      body: 'A good fit for additions, finished attics and older homes that never had ductwork. We will tell you plainly where a backup heat source makes sense.',
+      includes: ['Cold-climate heat pumps', 'Single and multi-room mini-splits', 'Geothermal loop service'],
+    },
+    {
+      id: 'ductwork', name: 'Ductwork and airflow', line: 'cold', scene: 'ducts',
+      short: 'For the bedroom that is always too hot and the basement that never warms up.',
+      body: 'We measure airflow room by room, seal what leaks and resize what was wrong from the start.',
+      includes: ['Duct sealing and insulation', 'New and rerouted runs', 'Zoning and balancing'],
+    },
+    {
+      id: 'air-quality', name: 'Air quality and humidity', line: 'cold', scene: 'register',
+      short: 'Dry winters, dusty summers and spring pollen.',
+      body: 'Whole-home humidifiers, better filtration and fresh-air ventilation that work with the system you already have.',
+      includes: ['Whole-home humidifiers', 'High-efficiency filter cabinets', 'Fresh-air ventilation'],
+    },
+  ],
+  jobs: [
+    { scene: 'condenser', title: 'New condenser before a heat wave', place: 'Near South', cat: 'Cooling', service: 'furnace-ac', note: 'A twenty-year-old unit replaced on a level pad, with new insulated lines to the house.' },
+    { scene: 'ducts', title: 'Rebuilt basement trunk line', place: 'Havelock', cat: 'Air and ducts', service: 'ductwork', note: 'Leaking joints sealed and two undersized branches replaced, so the back bedrooms finally warm up.' },
+    { scene: 'furnace', title: 'Overnight furnace repair', place: 'Bethany', cat: 'Emergency', service: 'no-heat', note: 'Failed igniter found and replaced at 2 am with the outside temperature below zero.' },
+    { scene: 'minisplit', title: 'Mini-split for a finished attic', place: 'Country Club', cat: 'Cooling', service: 'heat-pumps', note: 'One quiet wall unit handles heating and cooling without opening up the ceilings.' },
+    { scene: 'thermostat', title: 'Two-zone controls', place: 'Fallbrook', cat: 'Heating', service: 'ductwork', note: 'Upstairs and downstairs now run separately, each on its own thermostat.' },
+    { scene: 'rooftop', title: 'Rooftop unit for a small shop', place: 'Haymarket', cat: 'Cooling', service: 'furnace-ac', note: 'Crane lift before opening hours. The shop did not lose a day of business.' },
+    { scene: 'geo', title: 'Geothermal loop connection', place: 'Denton', cat: 'Heating', service: 'heat-pumps', note: 'A new indoor unit tied in to an existing ground loop on an acreage.' },
+    { scene: 'filter', title: 'High-efficiency filter cabinet', place: 'College View', cat: 'Air and ducts', service: 'air-quality', note: 'A four-inch filter in a sealed cabinet, changed twice a year instead of every month.' },
+    { scene: 'register', title: 'Restored floor registers', place: 'Waverly', cat: 'Air and ducts', service: 'air-quality', note: 'Original cast registers cleaned and refitted over new, properly sized boots.' },
+  ],
+  reviews: [
+    { name: 'Bethany O.', when: '1 week ago', stars: 5, topic: 'Emergency', text: 'Furnace died on the coldest night of the year. Someone picked up at 1 am and Sam was at the door by two. New igniter, heat back on, no drama.', reply: 'Glad you called when you did, Bethany. Stay warm.' },
+    { name: 'Luis F.', when: '3 weeks ago', stars: 5, topic: 'Heating', text: 'They did an actual load calculation and told us we needed a smaller furnace than the one we had. The house is quieter and the rooms are finally even.' },
+    { name: 'Noor A.', when: '1 month ago', stars: 5, topic: 'Air and ducts', text: 'Our upstairs was ten degrees hotter than downstairs for years. Two days of duct work fixed it. I wish we had called sooner.', reply: 'That trunk line was working against you the whole time. Enjoy the upstairs, Noor.' },
+    { name: 'Pete W.', when: '2 months ago', stars: 5, topic: 'Cooling', text: 'AC was blowing warm. I expected a sales pitch for a new unit. It was a capacitor, done in half an hour.' },
+    { name: 'Simone G.', when: '3 months ago', stars: 4, topic: 'Cooling', text: 'Really happy with the mini-split in our attic office. Scheduling took a week in July, which is fair given the heat, and the work was spotless.', reply: 'July keeps us busy. Thank you for waiting, Simone.' },
+    { name: 'Dale and Kim R.', when: '4 months ago', stars: 5, topic: 'Heating', text: 'Three options on one page with prices, and no pressure to take the biggest one. Installed in a day.' },
+    { name: 'Imani C.', when: '5 months ago', stars: 5, topic: 'Emergency', text: 'Air went out with my mother visiting in August. They got us cooling the same afternoon and checked back the next day.' },
+    { name: 'Erik J.', when: '6 months ago', stars: 5, topic: 'Air and ducts', text: 'Added a whole-home humidifier. No more static shocks or cracked trim this winter. Clean install, easy to look after.' },
+  ],
+};

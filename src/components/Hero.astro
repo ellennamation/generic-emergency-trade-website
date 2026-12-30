@@ -1,0 +1,81 @@
+---
+import Crane from './Crane.astro';
+import Capitol from './Capitol.astro';
+import CallBtn from './CallBtn.astro';
+import QuoteBtn from './QuoteBtn.astro';
+import Stars from './Stars.astro';
+import { site } from '../data/site';
+import { getTrade, link } from '../data/trades';
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<section class="hero on-blue" data-trade={trade}>
+  <div class="scene" aria-hidden="true">
+    {trade === 'hvac' && <svg class="air" viewBox="0 0 900 420" fill="none" stroke-linecap="round" stroke-width="13">
+      <path d="M40 250H560a62 62 0 1 0-62-62" stroke="#6f9bff" /><path d="M170 292H700a56 56 0 1 1-56 56" stroke="#e23a2e" /><path d="M330 208H760a48 48 0 1 0-48-48" stroke="#cfdcff" />
+    </svg>}
+    <Capitol />
+    <div class="land"></div>
+    <div class="water"><i></i><i></i><i></i><i></i></div>
+    <div class="bird"><Crane /><span class="ring a"></span><span class="ring b"></span></div>
+  </div>
+  <div class="wrap">
+    <div class="copy">
+      <h1>{t.hero.title}</h1>
+      <p class="lede">{t.hero.text}</p>
+      <div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div>
+      <a class="rate" href={link(t, '/reviews/')}><Stars value={site.rating} /><span>{site.rating} on Google from {site.reviewCount} reviews</span></a>
+    </div>
+  </div>
+</section>
+<div class="legs" aria-hidden="true"><span class="b"></span><span class="r"></span></div>
+<style is:global>
+  :root { --ch: clamp(540px, 54vw, 740px); --cr: max(1vw, (100vw - 1300px) / 2); --lp: calc(var(--ch) * 0.025); }
+  @media (max-width: 900px) { :root { --ch: 470px; --cr: -46px; } }
+</style>
+<style>
+  .hero { position: relative; overflow: clip; min-height: min(780px, 62vw); display: grid; align-items: center;
+    --sx: calc(100% - var(--cr) - var(--ch) * 0.62); --hz: 23%;
+    background: radial-gradient(circle at var(--sx) calc(100% - var(--hz)), #ff5a47 0 118px, #a9c0fa 118.500px 190px, #6f97f2 190.500px 290px, #3f6ce4 290.500px 420px, #2450cf 420.500px 590px, #1b3fb4 590.500px 800px, #17348f 800.500px); }
+  .hero > .wrap { position: relative; z-index: 2; padding-block: 56px 218px; }
+  .copy { max-width: min(37rem, 50vw); }
+  .copy .lede { margin-top: 22px; max-width: 26em; }
+  h1 { font-size: clamp(2.5rem, 4.6vw, 3.75rem); }
+  .btns { margin-top: 32px; }
+  .copy :global(.btn) { min-height: 62px; font-size: 1.1875rem; }
+  .rate { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; margin-top: 20px; font-weight: 600; text-decoration: none; }
+  .rate:hover span { text-decoration: underline; }
+  .scene { position: absolute; inset: 0; }
+  .scene :global(.capitol) { position: absolute; width: 440px; left: calc(var(--sx) - 236px); bottom: calc(var(--hz) - 24px); fill: #14297a; }
+  .scene :global(.capitol .lit) { fill: #3f6ce4; }
+  .land { position: absolute; inset: auto 0 var(--hz); height: 22px; background: #14297a; border-radius: 100% 40% 0 0 / 100% 100% 0 0; }
+  .water { position: absolute; inset: auto 0 0; height: var(--hz); background: #10225f; }
+  .water i { position: absolute; height: 9px; border-radius: 9px; background: #ff5a47; left: var(--sx); translate: -50% 0; }
+  .water i:nth-child(1) { top: 14%; width: 210px; } .water i:nth-child(2) { top: 30%; width: 140px; margin-left: -26px; } .water i:nth-child(3) { top: 46%; width: 170px; margin-left: 20px; } .water i:nth-child(4) { top: 64%; width: 70px; margin-left: -10px; }
+  .bird { position: absolute; bottom: 0; right: var(--cr); height: var(--ch); aspect-ratio: 3 / 4; }
+  .bird :global(.crane) { width: 100%; height: 100%; position: relative; z-index: 1; }
+  .ring { position: absolute; left: 58%; bottom: 6%; width: 62%; height: 7%; translate: -50% 0; border: 3px solid #6f97f2; border-radius: 50%; }
+  .ring.b { width: 40%; height: 4.200%; bottom: 7.400%; border-color: #a9c0fa; }
+  .air { position: absolute; width: min(660px, 46vw); left: calc(var(--sx) - 210px); top: 5%; }
+  /* The crane's legs carry on into the page as the hot and cold lines. */
+  .legs { position: relative; height: 150px; overflow: clip; }
+  .legs span { position: absolute; left: 0; top: 0; border: 0 solid; border-right-width: var(--lp); border-bottom-width: var(--lp); }
+  .legs .r { right: calc(var(--cr) + var(--ch) * 0.34); height: 78px; border-color: var(--red-line); border-bottom-right-radius: 56px; }
+  .legs .b { right: calc(var(--cr) + var(--ch) * 0.265); height: calc(78px + var(--ch) * 0.075); border-color: #4f86ff; border-bottom-right-radius: 100px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ring { animation: ripple 4.500s ease-out infinite; } .ring.b { animation-delay: -2.200s; }
+    @keyframes ripple { from { scale: 0.550; opacity: 1; } to { scale: 1.150; opacity: 0; } }
+  }
+  @media (max-width: 900px) {
+    .hero { --hz: 118px; min-height: 0; --sx: 27%;
+      background: radial-gradient(circle at var(--sx) calc(100% - var(--hz)), #ff5a47 0 74px, #a9c0fa 74.500px 116px, #6f97f2 116.500px 168px, #3f6ce4 168.500px 232px, #2450cf 232.500px 320px, #1b3fb4 320.500px 440px, #17348f 440.500px); }
+    .hero > .wrap { padding-block: 40px 446px; }
+    .copy { max-width: 36rem; }
+    .copy :global(.btn) { flex: 1 1 260px; }
+    .scene :global(.capitol) { width: 270px; left: calc(var(--sx) - 142px); bottom: calc(var(--hz) - 12px); }
+    .bird { --ch: 470px; }
+    .water i { scale: 0.700 1; }
+    .air { width: 330px; left: -30px; top: auto; bottom: 236px; }
+    .legs { height: 118px; } .legs .r { height: 48px; border-bottom-right-radius: 40px; } .legs .b { height: calc(48px + var(--ch) * 0.075); border-bottom-right-radius: 72px; }
+  }
+</style>

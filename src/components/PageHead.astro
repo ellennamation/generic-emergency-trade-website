@@ -1,0 +1,7 @@
+---
+const { title, text } = Astro.props;
+---
+<section class="page-head on-blue">
+  <span class="elbow r"></span><span class="elbow b"></span>
+  <div class="wrap"><div class="copy"><h1>{title}</h1>{text && <p class="lede">{text}</p>}<slot /></div></div>
+</section>

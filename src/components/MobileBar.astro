@@ -1,0 +1,13 @@
+---
+import CallBtn from './CallBtn.astro';
+import QuoteBtn from './QuoteBtn.astro';
+const { trade } = Astro.props;
+---
+<div class="bar"><CallBtn label="Call now" /><QuoteBtn trade={trade} /></div>
+<style>
+  .bar { display: none; }
+  @media (max-width: 760px) {
+    .bar { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--rule); }
+    .bar :global(.btn) { padding: 0 8px; min-height: 56px; }
+  }
+</style>

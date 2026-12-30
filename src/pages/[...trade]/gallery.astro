@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Art from '../../components/Art.astro';
+import Icon from '../../components/Icon.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import { site } from '../../data/site';
+import { getTrade, link, tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<Base trade={trade} path="/gallery/" title={`${t.label} work gallery | ${site.name}`} description={t.galleryIntro}>
+  <PageHead title={`Our ${trade === 'hvac' ? 'heating and cooling' : 'plumbing'} work`} text={t.galleryIntro}><div class="btns"><QuoteBtn trade={trade} /></div></PageHead>
+  <section class="band">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter jobs"><button class="chip" type="button" aria-pressed="true" data-f="">All work</button>{t.jobCats.map((c) => <button class="chip" type="button" aria-pressed="false" data-f={c}>{c}</button>)}</div>
+      <p class="sr" role="status" id="count"></p>
+      <ul class="grid" id="jobs">{t.jobs.map((j) => <li id={j.scene} data-cat={j.cat}>
+        <button type="button" class="open" aria-label={`View ${j.title}`} data-quote={`${link(t, '/quote/')}?service=${j.service}`}><Art {...j} alt="" /></button>
+        <h2>{j.title}</h2><p class="muted small">{j.place} · {j.cat}</p><p class="note">{j.note}</p>
+      </li>)}</ul>
+      <p class="small muted demo">Illustrations stand in for job photos in this sample.</p>
+    </div>
+  </section>
+  <PipeCta trade={trade} />
+  <dialog aria-labelledby="lb-t">
+    <button class="x" type="button" aria-label="Close"><Icon name="close" /></button>
+    <div class="pic"></div>
+    <div class="cap"><div><h2 id="lb-t"></h2><p class="muted small where"></p><p class="txt"></p></div>
+      <div class="ctl"><button type="button" class="rnd" data-d="-1" aria-label="Previous job"><Icon name="prev" /></button><button type="button" class="rnd" data-d="1" aria-label="Next job"><Icon name="next" /></button><a class="btn quote" href="#">Quote a job like this</a></div></div>
+  </dialog>
+</Base>
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('#jobs > li')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const dlg = document.querySelector('dialog')!;
+  const $ = <T extends HTMLElement>(s: string) => dlg.querySelector<T>(s)!;
+  let at = 0;
+  const shown = () => items.filter((i) => !i.hidden);
+  const draw = () => {
+    const li = shown()[at];
+    $('.pic').replaceChildren(li.querySelector('.scene, img')!.cloneNode(true));
+    $('h2').textContent = li.querySelector('h2')!.textContent;
+    $('.where').textContent = li.querySelector('.muted')!.textContent;
+    $('.txt').textContent = li.querySelector('.note')!.textContent;
+    $<HTMLAnchorElement>('.btn').href = li.querySelector<HTMLElement>('.open')!.dataset.quote!;
+  };
+  const move = (d: number) => { const n = shown().length; at = (at + d + n) % n; draw(); };
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    items.forEach((i) => { i.hidden = !!c.dataset.f && i.dataset.cat !== c.dataset.f; });
+    document.getElementById('count')!.textContent = `${shown().length} jobs shown`;
+  }));
+  items.forEach((i) => i.querySelector('.open')!.addEventListener('click', () => { at = shown().indexOf(i); draw(); dlg.showModal(); }));
+  dlg.querySelectorAll<HTMLElement>('.rnd').forEach((b) => b.addEventListener('click', () => move(Number(b.dataset.d))));
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); });
+  $('.x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; margin-top: 32px; }
+  .open { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 22px; overflow: clip; cursor: zoom-in; background: var(--cold); }
+  .open :global(.scene), .open :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.350s; } .open:hover :global(.scene) { scale: 1.040; }
+  .grid h2 { font-size: 1.350rem; line-height: 1.200; margin: 16px 0 2px; } .note { margin-top: 6px; } .demo { margin-top: 36px; }
+  dialog { border: 0; padding: 0; border-radius: 26px; width: min(860px, 100vw - 28px, max(340px, (100dvh - 190px) * 4 / 3)); max-height: calc(100dvh - 28px); color: var(--ink); overflow: auto; }
+  dialog::backdrop { background: rgb(10 20 66 / 0.820); }
+  .pic :global(.scene), .pic :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .cap { padding: 22px 26px 26px; display: flex; gap: 20px 32px; justify-content: space-between; align-items: center; flex-wrap: wrap; } .cap > div:first-child { flex: 1 1 320px; } .cap h2 { font-size: 1.600rem; } .txt { margin-top: 8px; }
+  .ctl { display: flex; gap: 10px; } .rnd, .x { width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--cold); color: var(--deep); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .x { position: absolute; right: 14px; top: 14px; width: 48px; height: 48px; background: #fff; z-index: 1; }
+  .ctl .btn { padding: 0 1.200em; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .ctl { width: 100%; } .ctl .btn { flex: 1; } }
+</style>

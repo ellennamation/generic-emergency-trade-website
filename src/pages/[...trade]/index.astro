@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ServiceLines from '../../components/ServiceLines.astro';
+import Art from '../../components/Art.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
+import PipeAges from '../../components/PipeAges.astro';
+import TuneUps from '../../components/TuneUps.astro';
+import AboutBand from '../../components/AboutBand.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { getTrade, link, tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<Base trade={trade} path="/" title={`${t.hero.title.replace(', day and night', ', NE')} | ${site.name}`} description={t.hero.text}>
+  <Hero trade={trade} />
+  <section class="svc">
+    <div class="wrap">
+      <div class="head"><div><h2>{trade === 'hvac' ? 'Heating and cooling, fixed properly' : 'Plumbing, fixed properly'}</h2><p class="lede">{t.servicesIntro}</p></div></div>
+      <ServiceLines trade={trade} />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Recent work</h2><p class="lede">{t.galleryIntro}</p></div><QuoteBtn trade={trade} label="Get a quote like these" /></div>
+      <ul class="mosaic">{t.jobs.slice(0, 5).map((j) => <li><a href={`${link(t, '/gallery/')}#${j.scene}`}><Art {...j} alt="" /><span><b>{j.title}</b>{j.place}</span></a></li>)}</ul>
+      <a class="more" href={link(t, '/gallery/')}>See the full gallery <Icon name="arrow" /></a>
+    </div>
+  </section>
+  <section class="band cold">
+    <div class="wrap"><div class="head"><div><h2>What neighbors say</h2></div><QuoteBtn trade={trade} /></div><GoogleReviews trade={trade} /></div>
+  </section>
+  {trade === 'hvac' ? <TuneUps /> : <PipeAges />}
+  <AboutBand trade={trade} />
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  .svc { padding-block: clamp(8px, 2vw, 28px) 0; }
+  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(190px, 21vw, 280px); gap: 16px; margin-bottom: 20px; }
+  .mosaic li:first-child { grid-area: span 2 / span 2; }
+  .mosaic a { background: var(--deep); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; border-radius: 22px; overflow: clip; color: #fff; text-decoration: none; }
+  .mosaic :global(.scene), .mosaic :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.350s; }
+  .mosaic a:hover :global(.scene) { scale: 1.040; }
+  .mosaic span { position: relative; background: var(--deep); padding: 12px 18px; line-height: 1.300; font-size: 0.9375rem; }
+  .mosaic b { display: block; font: 600 1.0625rem/1.250 var(--display); }
+  @media (max-width: 860px) { .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 206px; gap: 12px; } .mosaic span { padding: 10px 14px; } }
+</style>

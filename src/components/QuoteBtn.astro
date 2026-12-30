@@ -1,0 +1,5 @@
+---
+import { getTrade, link } from '../data/trades';
+const { trade, service, label = 'Request a quote' } = Astro.props;
+---
+<a class="btn quote" href={link(getTrade(trade), '/quote/') + (service ? `?service=${service}` : '')}>{label}</a>

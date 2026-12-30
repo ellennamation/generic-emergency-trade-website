@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const { label = `Call ${site.phone}` } = Astro.props;
+---
+<a class="btn call" href={site.phoneHref}><Icon name="phone" />{label}</a>

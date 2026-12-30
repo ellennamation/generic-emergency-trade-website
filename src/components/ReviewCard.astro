@@ -1,0 +1,24 @@
+---
+import Stars from './Stars.astro';
+import Google from './Google.astro';
+import { site } from '../data/site';
+const { r, reply = false } = Astro.props;
+const tint = ['#1d46c9', '#d62f24', '#14297a', '#8f1a10', '#3a66dc'][r.name.length % 5];
+---
+<article class="rev" data-topic={r.topic} data-stars={r.stars}>
+  <header>
+    <span class="av" style={`background:${tint}`} aria-hidden="true">{r.name[0]}</span>
+    <div><h3>{r.name}</h3><p class="small muted">{r.when}</p></div>
+    <Google size={20} />
+  </header>
+  <Stars value={r.stars} />
+  <p>{r.text}</p>
+  {reply && r.reply && <div class="reply"><b>Reply from {site.short}</b><p>{r.reply}</p></div>}
+</article>
+<style>
+  .rev { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+  header { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  h3 { font-size: 1.0625rem; }
+  .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 600 1.25rem var(--display); }
+  .reply { background: var(--cold); border-radius: 12px; padding: 14px 16px; font-size: 1rem; }
+</style>

@@ -1,0 +1,40 @@
+---
+// Closing call to action: the hot line runs into Call, the cold line runs into Quote.
+import CallBtn from './CallBtn.astro';
+import QuoteBtn from './QuoteBtn.astro';
+import { getTrade } from '../data/trades';
+const { trade } = Astro.props;
+const hvac = getTrade(trade).key === 'hvac';
+---
+<section class="taps cold">
+  <div class="wrap">
+    <h2>Two ways to reach us</h2>
+    <div class="tap hot">
+      <p><b>{hvac ? 'No heat or no air?' : 'Water where it shouldn’t be?'}</b> Call now. Someone picks up at any hour.</p>
+      <div class="run"><CallBtn /></div>
+    </div>
+    <div class="tap blue">
+      <p><b>Planning a project?</b> Tell us about it and get a written price within one business day.</p>
+      <div class="run"><QuoteBtn trade={trade} /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .taps { overflow: clip; padding-block: clamp(56px, 7vw, 96px); }
+  h2 { margin-bottom: clamp(28px, 4vw, 44px); }
+  .tap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 40px; }
+  .tap + .tap { margin-top: 26px; }
+  .tap p { grid-column: 1; max-width: 30em; font-size: 1.125rem; padding-bottom: 6px; }
+  .tap b { display: block; font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.01em; margin-bottom: 4px; }
+  .run { grid-column: 1 / -1; position: relative; display: flex; }
+  .run::before { content: ''; position: absolute; left: -50vw; right: 20px; top: 50%; height: var(--pipe); translate: 0 -50%; background: linear-gradient(var(--c1) 62%, var(--c2) 62%); }
+  .run::after { content: ''; position: absolute; right: calc(var(--w) - 2px); top: 50%; translate: 0 -50%; width: 18px; height: 38px; border-radius: 5px; background: linear-gradient(90deg, #fff 60%, #c3d3fb 60%); }
+  .hot { --c1: var(--red-line); --c2: #b32317; }
+  .blue { --c1: var(--blue-line); --c2: var(--deep); }
+  .run { --w: 320px; }
+  .run :global(.btn) { position: relative; margin-left: auto; width: var(--w); min-height: 76px; font-size: 1.35rem; }
+  @media (max-width: 760px) {
+    .run { --w: calc(100% - 44px); }
+    .run :global(.btn) { min-height: 66px; font-size: 1.2rem; }
+  }
+</style>
