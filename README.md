@@ -15,6 +15,8 @@ npm run dev
 npm run build
 ```
 
+Every push to `main` publishes to https://ellennamation.github.io/generic-emergency-trade-website/ through `.github/workflows/pages.yml`.
+
 To host under a sub-path, set `SITE_BASE`, for example `SITE_BASE=/generic-emergency-trade-website`.
 
 ## Rebrand it
