@@ -58,13 +58,13 @@ const t = getTrade(trade);
   .brand b { display: block; font-size: 1.5rem; letter-spacing: -0.015em; }
   .brand i { display: block; font-style: normal; font: 600 0.8125rem var(--text); margin-top: 5px; color: var(--muted); }
   .main { display: flex; gap: 4px; margin-left: auto; }
-  .main a { display: grid; place-items: center; min-height: 44px; padding: 0 10px; color: var(--ink); text-decoration: none; font: 600 1rem var(--text); border-radius: 3px; }
+  .main a { display: grid; place-items: center; min-height: 44px; padding: 0 8px; white-space: nowrap; color: var(--ink); text-decoration: none; font: 600 1rem var(--text); border-radius: 3px; }
   .main a:hover { background: var(--cold); }
   .main a[aria-current] { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue-line); border-radius: 0; }
   .acts { display: flex; gap: 10px; }
   .acts :global(.btn) { min-height: 48px; padding: 0 1.15em; font-size: 1rem; }
   .burger { display: none; }
-  @media (max-width: 1240px) {
+  @media (max-width: 1260px) {
     .burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: var(--cold); border-radius: var(--r); color: var(--deep); cursor: pointer; }
     .acts { margin-left: auto; }
     .only-m { display: grid !important; }
