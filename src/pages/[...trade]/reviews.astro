@@ -14,7 +14,7 @@ const { trade } = Astro.props;
 const t = getTrade(trade);
 ---
 <Base trade={trade} path="/reviews/" title={`${t.label} reviews | ${site.name}`} description={`Rated ${site.rating} on Google from ${site.reviewCount} reviews.`}>
-  <PageHead title={`${t.label} reviews from around Lincoln`} text="What people say after the work is done and the floor is dry." />
+  <PageHead title={`${t.label} reviews from around Lincoln`} text="The good ones and the four-star ones." />
   <section class="band cold">
     <div class="wrap lay">
       <aside>
@@ -45,8 +45,8 @@ const t = getTrade(trade);
 </script>
 <style>
   .lay { display: grid; grid-template-columns: 340px 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
-  aside { background: #fff; border-radius: 26px; padding: 30px; display: grid; gap: 12px; position: sticky; top: 104px; }
-  .big { font: 700 4.500rem/1 var(--display); letter-spacing: -0.040em; }
+  aside { background: #fff; border-radius: 8px; padding: 30px; display: grid; gap: 12px; position: sticky; top: 104px; }
+  .big { font: 700 4.25rem/1 var(--text); letter-spacing: -0.03em; }
   aside li { display: grid; grid-template-columns: 48px 1fr 32px; gap: 10px; align-items: center; font-size: 0.9375rem; padding: 3px 0; } aside li span:last-child { text-align: right; }
   aside i { height: 10px; border-radius: 10px; background: #e3e6ef; overflow: clip; } aside i b { display: block; height: 100%; background: #fbb905; border-radius: 10px; }
   .list { columns: 2; column-gap: 18px; margin-top: 22px; } .list > :global(*) { break-inside: avoid; margin-bottom: 18px; }

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import CallBtn from '../../components/CallBtn.astro';
+import Plate from '../../components/Plate.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import { site } from '../../data/site';
+import { getTrade, tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+const c = t.commercial;
+const terms = [
+  ['We stay out of your way', 'Early mornings, late nights and weekends are normal for us.'],
+  ['Paperwork', 'We send insurance certificates and W-9s the same day you ask.'],
+  ['Billing', 'Net 30 for businesses and churches. One invoice, with the job address on it.'],
+];
+---
+<Base trade={trade} path="/commercial/" title={`Commercial ${trade === 'hvac' ? 'heating and cooling' : 'plumbing'} in Lincoln, NE | ${site.name}`} description={c.intro}>
+  <PageHead title={trade === 'hvac' ? 'Commercial heating and cooling' : 'Commercial plumbing'} text={c.intro} photo={c.photo}><div class="btns"><CallBtn /><QuoteBtn trade={trade} service="commercial" /></div></PageHead>
+  <section class="band"><div class="wrap"><h2>What we take on</h2><dl>{c.work.map((w) => <div><dt>{w.name}</dt><dd>{w.text}</dd></div>)}</dl></div></section>
+  <section class="how cold"><div class="pic"><Photo name={c.second} sizes="(max-width: 860px) 100vw, 50vw" /></div><div class="txt"><h2>How it goes</h2>{terms.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}<QuoteBtn trade={trade} service="commercial" label="Ask for a bid" /></div></section>
+  <section class="band"><div class="wrap"><Plate /></div></section>
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  dl { margin: 28px 0 0; } dl div { display: grid; grid-template-columns: 4fr 8fr; gap: 4px 32px; border-top: 1px solid #b9c6ea; padding: 18px 0; } dl div:last-child { border-bottom: 1px solid #b9c6ea; } dt { font: 700 1.25rem/1.35 var(--display); } dd { margin: 0; font-size: 1.125rem; }
+  .how { display: grid; grid-template-columns: 1fr 1fr; } .pic { position: relative; min-height: 460px; } .pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .txt { padding: clamp(44px, 6vw, 84px) var(--gutter) clamp(44px, 6vw, 84px) clamp(28px, 5vw, 72px); max-width: 680px; } .txt div { margin-top: 22px; } .txt h3 { margin-bottom: 4px; } .txt :global(.btn) { margin-top: 30px; }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr; } .pic { min-height: 0; height: 60vw; } .txt { padding-inline: var(--gutter); } }
+  @media (max-width: 600px) { dl div { grid-template-columns: 1fr; } }
+</style>

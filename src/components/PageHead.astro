@@ -1,7 +1,9 @@
 ---
-const { title, text } = Astro.props;
+import Photo from './Photo.astro';
+const { title, text, photo, pos, slim = false } = Astro.props;
 ---
-<section class="page-head on-blue">
+<section class:list={['page-head on-blue', { pic: photo, slim }]}>
   <span class="elbow r"></span><span class="elbow b"></span>
+  {photo && <div class="ph"><Photo name={photo} pos={pos} eager sizes="(max-width: 760px) 100vw, 40vw" /></div>}
   <div class="wrap"><div class="copy"><h1>{title}</h1>{text && <p class="lede">{text}</p>}<slot /></div></div>
 </section>

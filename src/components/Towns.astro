@@ -1,0 +1,11 @@
+---
+import { towns } from '../data/towns';
+import { getTrade, link } from '../data/trades';
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<ul class="towns">{towns.map((x) => <li><a href={link(t, `/areas/${x.id}/`)}>{x.name}</a></li>)}</ul>
+<style>
+  .towns { display: flex; flex-wrap: wrap; gap: 2px 28px; margin-top: 18px; }
+  a { display: inline-block; padding: 8px 0; font: 700 1.25rem/1.4 var(--display); }
+</style>

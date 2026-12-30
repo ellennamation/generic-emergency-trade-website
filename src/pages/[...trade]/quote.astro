@@ -2,38 +2,40 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Field from '../../components/Field.astro';
+import PhotoUpload from '../../components/PhotoUpload.astro';
 import CallBtn from '../../components/CallBtn.astro';
 import { site } from '../../data/site';
 import { getTrade, tradePaths } from '../../data/trades';
 export function getStaticPaths() { return tradePaths(); }
 const { trade } = Astro.props;
 const t = getTrade(trade);
-const services = [...t.services.map((s) => ({ id: s.id, name: s.name })), ...(trade === 'hvac' ? [{ id: 'tune-up', name: 'Seasonal tune-up' }] : []), { id: 'other', name: 'Something else' }];
+const services = [...t.services.map((s) => ({ id: s.id, name: s.name })), ...(trade === 'hvac' ? [{ id: 'tune-up', name: 'Seasonal tune-up' }] : []), { id: 'commercial', name: 'Commercial work' }, { id: 'other', name: 'Something else' }];
 const when = [['now', 'It’s an emergency'], ['week', 'This week'], ['month', 'This month'], ['planning', 'Just planning']];
-const next = [['We read it', 'A person, not a bot, looks at your request within one business day.'], ['We ask or visit', 'Simple jobs can be priced by phone. For bigger ones we come and look, free.'], ['You get a price in writing', 'It stays good for 30 days, and you are never obliged to go ahead.']];
+const next = [['Jo reads it', 'Usually the same day, always within one business day.'], ['We call or come look', 'We can price a lot of jobs over the phone, especially with photos. Bigger ones need a visit, which is free.'], ['You get a price in writing', 'It’s good for 30 days. If you say no, that’s fine.']];
 ---
 <Base trade={trade} path="/quote/" title={`Request a ${trade === 'hvac' ? 'heating or cooling' : 'plumbing'} quote | ${site.name}`} description="Tell us about the job and get a free written quote within one business day.">
-  <PageHead title={`Request ${trade === 'hvac' ? 'an HVAC' : 'a plumbing'} quote`} text="Free, in writing, and back to you within one business day. It takes about two minutes." />
+  <PageHead title={`Request ${trade === 'hvac' ? 'an HVAC' : 'a plumbing'} quote`} text="It’s free and it’s in writing. We’ll get back to you within one business day." />
   <section class="band cold">
     <div class="wrap lay">
       <div class="form">
         <form novalidate data-done="q-done">
           <fieldset><legend>When do you need us?</legend><div class="opts">{when.map(([v, l], i) => <label><input type="radio" name="when" value={v} checked={i === 1} />{l}</label>)}</div></fieldset>
-          <div class="urgent" id="urgent" role="status" hidden><p><b>Please call instead.</b> The form is read in office hours. The phone is answered right now.</p><CallBtn /></div>
+          <div class="urgent" id="urgent" role="status" hidden><p><b>Please call instead.</b> We only read these during office hours. The phone gets answered now.</p><CallBtn /></div>
           <Field id="service" label="What do you need help with?" options={services} data-missing="Choose the closest match." />
           <fieldset><legend>{t.question.label}</legend><div class="opts">{t.question.options.map((o) => <label><input type="radio" name={t.question.name} value={o} />{o}</label>)}</div></fieldset>
           <Field id="details" label="Tell us what’s going on" rows={4} placeholder={t.placeholder} data-missing="A sentence or two is enough." />
+          <PhotoUpload />
           <div class="pair"><Field id="name" label="Your name" autocomplete="name" data-missing="Enter your name." /><Field id="phone" label="Phone" type="tel" autocomplete="tel" data-missing="Enter a phone number so we can reach you." /></div>
           <div class="pair"><Field id="email" label="Email" type="email" autocomplete="email" required={false} /><Field id="zip" label="ZIP code of the property" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" data-missing="Enter the ZIP code." /></div>
           <fieldset><legend>Best way to reach you</legend><div class="opts">{['Phone call', 'Email'].map((o, i) => <label><input type="radio" name="contact" value={o} checked={i === 0} />{o}</label>)}</div></fieldset>
-          <div><button class="btn quote send" type="submit">Request my quote</button><p class="small muted note">Portfolio sample: this form checks your answers but doesn’t send them anywhere.</p></div>
+          <div><button class="btn quote send" type="submit">Request my quote</button><p class="small muted note">Portfolio sample: this form checks your answers but doesn’t send them or your photos anywhere.</p></div>
         </form>
-        <div class="done" id="q-done" tabindex="-1" hidden><h2>Thanks, <span data-name></span>. We have what we need.</h2><p>On a live site, your request would now be with the office, and you’d hear back within one business day.</p><p>This is a portfolio sample, so nothing was sent.</p><div class="btns"><CallBtn /></div></div>
+        <div class="done" id="q-done" tabindex="-1" hidden><h2>Thanks, <span data-name></span>. </h2><p>On a live site, your request would now be with the office, and you’d hear back within one business day.</p><p>This is a portfolio sample, so nothing was sent.</p><div class="btns"><CallBtn /></div></div>
       </div>
       <aside>
         <h2>What happens next</h2>
         <ol>{next.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
-        <div class="call"><p><b>Rather talk?</b> Phones are answered 24 hours.</p><CallBtn /></div>
+        <div class="call"><p><b>Rather talk?</b> Go ahead and call.</p><CallBtn /></div>
       </aside>
     </div>
   </section>
@@ -52,7 +54,7 @@ const next = [['We read it', 'A person, not a bot, looks at your request within 
 </script>
 <style>
   .lay { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .urgent { background: var(--hot); border-radius: 18px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; } .urgent p { flex: 1 1 260px; } .urgent b { display: block; font: 700 1.250rem var(--display); }
+  .urgent { background: var(--hot); border-radius: var(--r); padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; } .urgent p { flex: 1 1 260px; } .urgent b { display: block; font: 700 1.250rem var(--display); }
   .send { min-height: 62px; font-size: 1.1875rem; padding: 0 2em; } .note { margin-top: 12px; }
   aside { position: sticky; top: 112px; } aside h2 { font-size: 1.900rem; } ol { margin: 22px 0 30px; border-left: var(--pipe) solid var(--blue-line); padding-left: 24px; display: grid; gap: 22px; } .call .btn, .call :global(.btn) { margin-top: 14px; }
   @media (max-width: 900px) { .lay { grid-template-columns: 1fr; } aside { position: static; } } @media (max-width: 560px) { .send { width: 100%; } }

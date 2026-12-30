@@ -1,26 +1,30 @@
 ---
 // Plumbing only: which pipe a Lincoln house is likely to have, by age.
-import { getTrade, link } from '../data/trades';
-import Icon from './Icon.astro';
-const t = getTrade('plumbing');
-const pipes = [
-  { name: 'Galvanized steel', era: 'Common before about 1960', wall: '#7d8fc4', in: '#c2574a', bore: 17, text: 'Rusts from the inside, so pressure drops and water can run brown. Worth planning a replacement.' },
-  { name: 'Copper', era: 'Common from the 1960s on', wall: '#e23a2e', in: '#ffd1c9', bore: 33, text: 'Long-lasting. Watch for green stains at the joints and pinhole leaks in older runs.' },
-  { name: 'PEX', era: 'Common since the 2000s', wall: '#1d46c9', in: '#a9c4ff', bore: 31, text: 'Flexible, with fewer joints inside the wall. It copes with a freeze better than rigid pipe does.' },
+import Photo from './Photo.astro';
+import QuoteBtn from './QuoteBtn.astro';
+const rows = [
+  ['Before about 1960', 'Galvanized steel', 'It rusts from the inside. Pressure drops off and the first water of the day can run brown.'],
+  ['1960s to 1990s', 'Copper', 'Lasts a long time. Look for green crust at the joints.'],
+  ['2000s and later', 'PEX', 'Flexible plastic that handles a freeze better than metal does. Check that someone labeled the shut-offs.'],
 ];
 ---
 <section class="band">
-  <div class="wrap">
-    <div class="head"><div><h2>What’s inside your walls?</h2><p class="lede">Lincoln has houses from every decade, and the pipe usually gives away the year. Dates are approximate, and many homes have a mix.</p></div></div>
-    <ul>{pipes.map((p) => <li>
-      <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M60 8H220v104H60z" fill={p.wall} /><path d="M60 78H220v34H60z" fill="#0f1c4d" opacity=".28" /><circle cx="60" cy="60" r="52" fill={p.wall} /><circle cx="60" cy="60" r="43" fill="#fff" opacity=".35" /><circle cx="60" cy="60" r="40" fill={p.in} /><circle cx="60" cy="60" r={p.bore} fill="#0f1c4d" /></svg>
-      <h3>{p.name}</h3><p class="era">{p.era}</p><p>{p.text}</p></li>)}</ul>
-    <a class="more" href={`${link(t, '/services/')}#repiping`}>About whole-house repiping <Icon name="arrow" /></a>
+  <div class="wrap lay">
+    <figure class="shot"><Photo name="copper-lath" sizes="(max-width: 860px) 100vw, 30vw" /><figcaption>New copper going up behind old lath in Havelock.</figcaption></figure>
+    <div>
+      <h2>How old is your house?</h2>
+      <p class="lede">That usually tells us what’s in the walls. The dates are rough, and plenty of houses have all three.</p>
+      <dl>{rows.map(([a, b, c]) => <div><dt>{a}</dt><dd><b>{b}</b>{c}</dd></div>)}</dl>
+      <QuoteBtn trade="plumbing" service="repiping" label="Get a price on new pipe" />
+    </div>
   </div>
 </section>
 <style>
-  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-bottom: 24px; }
-  svg { width: 100%; max-width: 320px; margin-bottom: 20px; } .more :global(svg) { width: 20px; margin: 0; }
-  .era { font-weight: 600; color: var(--muted); margin: 4px 0 8px; }
-  @media (max-width: 760px) { ul { grid-template-columns: 1fr; } li { display: grid; grid-template-columns: 96px 1fr; column-gap: 20px; } li svg { grid-row: 1 / 4; margin: 4px 0 0; } }
+  .lay { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .shot :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  .lede { margin-top: 12px; }
+  dl { margin: 26px 0 30px; } dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 4px 24px; border-top: 1px solid #b9c6ea; padding: 16px 0; }
+  dt { font: 700 1.0625rem/1.5 var(--display); } dd { margin: 0; } dd b { display: block; }
+  @media (max-width: 860px) { .lay { grid-template-columns: 1fr; } .shot :global(img) { aspect-ratio: 4 / 3; } }
+  @media (max-width: 560px) { dl div { grid-template-columns: 1fr; } }
 </style>

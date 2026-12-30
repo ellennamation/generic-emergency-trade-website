@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import { site } from '../../data/site';
+import { getTrade, link, tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<Base trade={trade} path="/faq/" title={`${t.label} questions | ${site.name}`} description={`Answers to the ${trade === 'hvac' ? 'heating and cooling' : 'plumbing'} questions we hear most around Lincoln.`}>
+  <PageHead title="Things people ask us" text="If yours isn’t here, call. Jo has heard all of them." />
+  <section class="band">
+    <div class="wrap">
+      <div class="qa">{t.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <p class="more-q">Also: <a href={link(t, '/financing/')}>paying over time</a>, <a href={link(t, '/areas/')}>towns we serve</a> and <a href={link(t, '/emergency/')}>what to do in an emergency</a>.</p>
+    </div>
+  </section>
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  .wrap { max-width: 860px; margin-inline: max(var(--gutter), (100vw - 1240px) / 2) auto; } .more-q { margin-top: 28px; }
+</style>

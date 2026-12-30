@@ -4,13 +4,14 @@ import PageHead from '../../components/PageHead.astro';
 import Field from '../../components/Field.astro';
 import CallBtn from '../../components/CallBtn.astro';
 import QuoteBtn from '../../components/QuoteBtn.astro';
-import { site, towns } from '../../data/site';
+import Towns from '../../components/Towns.astro';
+import { site } from '../../data/site';
 import { tradePaths } from '../../data/trades';
 export function getStaticPaths() { return tradePaths(); }
 const { trade } = Astro.props;
 ---
 <Base trade={trade} path="/contact/" title={`Contact | ${site.name}`} description={`Call ${site.phone} any time, or send us a message.`}>
-  <PageHead title="Call, write or stop by" text="One phone number for plumbing, heating and cooling. A person answers it at any hour."><div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div></PageHead>
+  <PageHead title="Call, write or stop by" text="One number for plumbing, heating and cooling. Somebody answers it day and night." photo="haymarket"><div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div></PageHead>
   <section class="band">
     <div class="wrap lay">
       <div>
@@ -35,7 +36,7 @@ const { trade } = Astro.props;
   </section>
   <section class="band cold">
     <div class="wrap area">
-      <div><h2>Where we work</h2><p class="lede">Lincoln and the towns around it. Just outside the list? Call and ask.</p><ul>{towns.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2>Where we work</h2><p class="lede">Lincoln and about 25 miles around it. Don’t see your town? Call and ask.</p><Towns trade={trade} /></div>
       <iframe title="Map of Lincoln, Nebraska" src="https://www.google.com/maps?q=Lincoln,+Nebraska&z=10&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
@@ -46,10 +47,9 @@ const { trade } = Astro.props;
 </script>
 <style>
   .lay, .area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  dl { margin: 24px 0 0; } dl div { border-top: 2px solid var(--rule); padding: 16px 0; } dt { color: var(--muted); } dd { margin: 2px 0 0; font: 600 1.250rem/1.400 var(--display); overflow-wrap: anywhere; }
+  dl { margin: 24px 0 0; } dl div { border-top: 1px solid #b9c6ea; padding: 16px 0; } dt { color: var(--muted); } dd { margin: 2px 0 0; font: 600 1.125rem/1.45 var(--text); overflow-wrap: anywhere; }
   .form h2 { font-size: 1.900rem; } .note { margin-top: 12px; }
   .area .lede { margin-top: 14px; }
-  .area ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; font: 600 1.350rem/1.400 var(--display); color: var(--blue); }
-  iframe { width: 100%; height: 420px; border: 0; border-radius: 26px; background: #cfdcff; }
+  iframe { width: 100%; height: 420px; border: 0; border-radius: 0; background: #cfdcff; }
   @media (max-width: 860px) { .lay, .area { grid-template-columns: 1fr; } iframe { height: 320px; } }
 </style>

@@ -12,7 +12,7 @@ const message = (c: Ctl): string => {
 
 export function setupForm(form: HTMLFormElement) {
   const done = document.getElementById(form.dataset.done!)!;
-  const ctls = [...form.querySelectorAll<Ctl>('input:not([type=radio]), select, textarea')];
+  const ctls = [...form.querySelectorAll<Ctl>('input:not([type=radio]):not([type=file]), select, textarea')];
   const check = (c: Ctl) => {
     const err = document.getElementById(`${c.id}-e`);
     const m = message(c);

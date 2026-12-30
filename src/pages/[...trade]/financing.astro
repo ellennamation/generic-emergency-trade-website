@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import QuoteBtn from '../../components/QuoteBtn.astro';
+import CallBtn from '../../components/CallBtn.astro';
+import PipeCta from '../../components/PipeCta.astro';
+import { site, finance } from '../../data/site';
+import { tradePaths } from '../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const hvac = trade === 'hvac';
+const r = finance.apr / 1200;
+const pay = (p: number, n: number) => `$${Math.round((p * r) / (1 - (1 + r) ** -n)).toLocaleString('en-US')}`;
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const jobs = hvac ? ['Bigger repair', 'New furnace', 'Furnace and air conditioner'] : ['Water heater', 'Sewer repair', 'Whole-house repipe'];
+const steps = [
+  ['Get your quote first', 'It’s free, and you’ll know exactly how much you’d be borrowing.'],
+  ['Apply with the lender', 'It takes about ten minutes on your phone. We can’t see your credit or your answers.'],
+  ['Pick a term and set a date', 'Once you’re approved, we put you on the calendar. You pay the lender each month, not us.'],
+];
+const qs = [
+  ['Will applying hurt my credit?', 'Checking your rate is usually a soft pull, which doesn’t affect your score. The lender does a full check if you go ahead.'],
+  ['My credit isn’t great. Should I bother?', 'It’s worth a try. If they turn you down, talk to us. We can often split a job into stages so the urgent part gets done now.'],
+  ['Can I pay it off early?', 'Yes, with no penalty.'],
+  ['Can I finance an emergency repair?', 'Yes, if it’s over about $1,000. We’ll get things safe first and sort out the payment after.'],
+  ['Do you charge more if I finance?', 'No. The price on your quote is the price either way.'],
+];
+---
+<Base trade={trade} path="/financing/" title={`Financing | ${site.name}`} description={`Pay for ${hvac ? 'a furnace or air conditioner' : 'a water heater or sewer repair'} over time. Example payments and how it works.`}>
+  <PageHead title="Paying for it over time" text={hvac ? 'Furnaces don’t wait until you’ve saved up for one. You can pay monthly on jobs over about $1,000.' : 'Sewer lines don’t wait until you’ve saved up for one. You can pay monthly on jobs over about $1,000.'} photo={hvac ? 'outdoor-unit' : 'water-heater'}><div class="btns"><QuoteBtn trade={trade} label="Start with a quote" /></div></PageHead>
+  <section class="band">
+    <div class="wrap">
+      <h2>What a payment looks like</h2>
+      <p class="lede">Examples at {finance.apr}% APR. Yours will depend on your credit and the lender’s terms that day.</p>
+      <div class="tbl" tabindex="0" role="region" aria-label="Example monthly payments"><table>
+        <thead><tr><th scope="col">Job</th>{finance.terms.map((n) => <th scope="col">{n} months</th>)}</tr></thead>
+        <tbody>{finance.amounts.map((a, i) => <tr><th scope="row"><b>{money(a)}</b>{jobs[i]}</th>{finance.terms.map((n) => <td>{pay(a, n)}<span> a month</span></td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="small muted">The jobs are only there to give you an idea of size. They aren’t prices.</p>
+    </div>
+  </section>
+  <section class="band cold"><div class="wrap"><h2>How it works</h2><ol>{steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
+  <section class="band"><div class="wrap two"><h2>Questions about money</h2><div class="qa">{qs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+    <div class="wrap"><p class="small muted fine">This is a sample page for a fictional company. No lender is involved, and nothing here is an offer of credit. On a live site, loans would come from a third-party lender, need credit approval, and carry that lender’s rates and terms.</p><div class="btns"><CallBtn /></div></div></section>
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  h2 + .lede { margin-top: 12px; }
+  .tbl { overflow-x: auto; margin: 26px 0 12px; } table { border-collapse: collapse; width: 100%; min-width: 480px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 16px 16px 16px 0; border-bottom: 1px solid #b9c6ea; } thead th { border-bottom: 3px solid var(--ink); }
+  tbody th { font-weight: 400; } tbody th b { display: block; font: 700 1.35rem/1.3 var(--display); } td { font-weight: 700; font-size: 1.25rem; } td span { font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; counter-reset: n; } ol li { counter-increment: n; } ol li::before { content: counter(n); font: 700 2.4rem/1 var(--display); color: var(--blue); display: block; margin-bottom: 10px; } ol p { margin-top: 4px; }
+  .two { display: grid; grid-template-columns: 4fr 8fr; gap: 24px clamp(28px, 5vw, 72px); align-items: start; } .fine { max-width: 54em; margin: 40px 0 24px; }
+  @media (max-width: 860px) { ol, .two { grid-template-columns: 1fr; } td span { display: none; } }
+</style>

@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import CallBtn from '../../../components/CallBtn.astro';
+import PipeCta from '../../../components/PipeCta.astro';
+import { site } from '../../../data/site';
+import { towns } from '../../../data/towns';
+import { getTrade, link, tradePaths } from '../../../data/trades';
+export function getStaticPaths() { return tradePaths(); }
+const { trade } = Astro.props;
+const t = getTrade(trade);
+---
+<Base trade={trade} path="/areas/" title={`Towns we serve around Lincoln, NE | ${site.name}`} description="Lincoln, Waverly, Hickman, Seward, Eagle, Bennet, Roca, Malcolm, Denton and Firth.">
+  <PageHead title="Towns we serve" text="Lincoln and about 25 miles around it. The price is the same in all of them." photo="harvest"><div class="btns"><CallBtn /></div></PageHead>
+  <section class="band"><div class="wrap">
+    <ul>{towns.map((x) => <li><a href={link(t, `/areas/${x.id}/`)}><b>{x.name}</b><span>{x.where}</span></a></li>)}</ul>
+    <p>Live on a gravel road between two of these, or a little past the edge? Call and ask. We usually go.</p>
+  </div></section>
+  <PipeCta trade={trade} />
+</Base>
+<style>
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 6vw, 88px); margin-bottom: 30px; }
+  li { border-top: 1px solid #b9c6ea; } a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; padding: 20px 0; text-decoration: none; color: var(--ink); } b { font: 700 1.6rem/1.2 var(--display); color: var(--blue); } a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+  @media (max-width: 700px) { ul { grid-template-columns: 1fr; } }
+</style>

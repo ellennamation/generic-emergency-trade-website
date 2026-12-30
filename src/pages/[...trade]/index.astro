@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import ServiceLines from '../../components/ServiceLines.astro';
-import Art from '../../components/Art.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import WhatNow from '../../components/WhatNow.astro';
+import Photo from '../../components/Photo.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
 import PipeAges from '../../components/PipeAges.astro';
 import TuneUps from '../../components/TuneUps.astro';
 import AboutBand from '../../components/AboutBand.astro';
+import Towns from '../../components/Towns.astro';
+import Plate from '../../components/Plate.astro';
 import PipeCta from '../../components/PipeCta.astro';
 import QuoteBtn from '../../components/QuoteBtn.astro';
 import Icon from '../../components/Icon.astro';
@@ -16,36 +19,44 @@ export function getStaticPaths() { return tradePaths(); }
 const { trade } = Astro.props;
 const t = getTrade(trade);
 ---
-<Base trade={trade} path="/" title={`${t.hero.title.replace(', day and night', ', NE')} | ${site.name}`} description={t.hero.text}>
+<Base trade={trade} path="/" title={`${t.seo} | ${site.name}`} description={t.hero.text}>
   <Hero trade={trade} />
   <section class="svc">
     <div class="wrap">
-      <div class="head"><div><h2>{trade === 'hvac' ? 'Heating and cooling, fixed properly' : 'Plumbing, fixed properly'}</h2><p class="lede">{t.servicesIntro}</p></div></div>
-      <ServiceLines trade={trade} />
+      <div class="head"><div><h2>{t.servicesTitle}</h2><p class="lede">{t.servicesIntro}</p></div></div>
+      <ServiceList trade={trade} />
     </div>
   </section>
+  <WhatNow trade={trade} />
   <section class="band">
     <div class="wrap">
-      <div class="head"><div><h2>Recent work</h2><p class="lede">{t.galleryIntro}</p></div><QuoteBtn trade={trade} label="Get a quote like these" /></div>
-      <ul class="mosaic">{t.jobs.slice(0, 5).map((j) => <li><a href={`${link(t, '/gallery/')}#${j.scene}`}><Art {...j} alt="" /><span><b>{j.title}</b>{j.place}</span></a></li>)}</ul>
-      <a class="more" href={link(t, '/gallery/')}>See the full gallery <Icon name="arrow" /></a>
+      <div class="head"><div><h2>Some recent jobs</h2><p class="lede">{t.galleryIntro}</p></div><QuoteBtn trade={trade} /></div>
+      <ul class="jobs">{t.jobs.slice(0, 5).map((j, i) => <li><a href={`${link(t, '/gallery/')}#${j.id}`}><Photo name={j.photo} alt="" sizes={i < 2 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 33vw'} /><b>{j.title}, {j.place}</b></a>{i < 2 && <p>{j.note}</p>}</li>)}</ul>
+      <a class="more" href={link(t, '/gallery/')}>See all our work <Icon name="arrow" /></a>
     </div>
   </section>
   <section class="band cold">
-    <div class="wrap"><div class="head"><div><h2>What neighbors say</h2></div><QuoteBtn trade={trade} /></div><GoogleReviews trade={trade} /></div>
+    <div class="wrap"><div class="head"><div><h2>What people say</h2></div><QuoteBtn trade={trade} /></div><GoogleReviews trade={trade} /></div>
   </section>
   {trade === 'hvac' ? <TuneUps /> : <PipeAges />}
   <AboutBand trade={trade} />
+  <section class="band">
+    <div class="wrap area">
+      <div><h2>Where we go</h2><p>Lincoln and about 25 miles around it. Same price in every town.</p><Towns trade={trade} /><p>Don’t see yours? Call and ask.</p></div>
+      <Plate />
+    </div>
+  </section>
   <PipeCta trade={trade} />
 </Base>
 <style>
-  .svc { padding-block: clamp(8px, 2vw, 28px) 0; }
-  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(190px, 21vw, 280px); gap: 16px; margin-bottom: 20px; }
-  .mosaic li:first-child { grid-area: span 2 / span 2; }
-  .mosaic a { background: var(--deep); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; border-radius: 22px; overflow: clip; color: #fff; text-decoration: none; }
-  .mosaic :global(.scene), .mosaic :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.350s; }
-  .mosaic a:hover :global(.scene) { scale: 1.040; }
-  .mosaic span { position: relative; background: var(--deep); padding: 12px 18px; line-height: 1.300; font-size: 0.9375rem; }
-  .mosaic b { display: block; font: 600 1.0625rem/1.250 var(--display); }
-  @media (max-width: 860px) { .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 206px; gap: 12px; } .mosaic span { padding: 10px 14px; } }
+  .svc { padding-block: clamp(8px, 2vw, 24px) clamp(56px, 7vw, 100px); }
+  .jobs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 36px 24px; margin-bottom: 20px; }
+  .jobs li { grid-column: span 4; } .jobs li:nth-child(1) { grid-column: span 7; } .jobs li:nth-child(2) { grid-column: span 5; }
+  .jobs a { color: var(--ink); text-decoration: none; display: block; }
+  .jobs :global(img) { width: 100%; height: clamp(200px, 21vw, 290px); object-fit: cover; display: block; }
+  .jobs li:nth-child(-n + 2) :global(img) { height: clamp(240px, 33vw, 460px); }
+  .jobs b { display: block; margin-top: 12px; } .jobs a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+  .area { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(28px, 5vw, 72px); align-items: center; } .area h2 + p { margin-top: 12px; } .area p:last-child { margin-top: 16px; }
+  @media (max-width: 1000px) { .area { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .jobs { gap: 28px 14px; } .jobs li { grid-column: span 6; } .jobs li:nth-child(-n + 3) { grid-column: 1 / -1; } .jobs :global(img) { height: 190px; } }
 </style>

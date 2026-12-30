@@ -3,7 +3,7 @@ import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 import CallBtn from './CallBtn.astro';
 import QuoteBtn from './QuoteBtn.astro';
-import { site, nav } from '../data/site';
+import { site, nav, subnav } from '../data/site';
 import { trades, getTrade, link } from '../data/trades';
 const { trade, path } = Astro.props;
 const t = getTrade(trade);
@@ -14,7 +14,8 @@ const t = getTrade(trade);
       <span class="thumb" aria-hidden="true"></span>
       {trades.map((x) => <a href={link(x, path)} aria-current={x.key === trade ? 'true' : undefined}>{x.label}</a>)}
     </nav>
-    <p>Phones answered 24 hours, every day</p>
+    <p>Phones answered 24 hours</p>
+    <nav class="sub" aria-label="More pages">{subnav.map((n) => <a href={link(t, n.href)} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
   </div>
 </div>
 <header class="site">
@@ -23,7 +24,8 @@ const t = getTrade(trade);
       <Mark size={46} /><span><b>{site.short}</b><i>{site.line}</i></span>
     </a>
     <nav id="menu" class="main" aria-label="Main">
-      {nav.map((n) => <a href={link(t, n.href)} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map((n) => <a href={link(t, n.href)} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      {subnav.map((n) => <a class="only-m" href={link(t, n.href)} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <div class="acts"><CallBtn label={site.phone} /><QuoteBtn trade={trade} /></div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
@@ -41,39 +43,43 @@ const t = getTrade(trade);
 </script>
 <style>
   .top { font-size: 0.9375rem; }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
-  .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #0c1a52; border-radius: 999px; padding: 4px; width: 236px; flex: none; }
-  .switch a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; font: 600 1rem var(--display); text-decoration: none; color: #cfdcff; border-radius: 999px; }
+  .top .wrap { display: flex; align-items: center; gap: 24px; min-height: 58px; }
+  .sub { margin-left: auto; display: flex; gap: 22px; } .sub a { display: grid; place-items: center; min-height: 44px; text-decoration: none; } .sub a:hover, .sub a[aria-current] { text-decoration: underline; }
+  .only-m { display: none !important; }
+  .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #0c1a52; border-radius: 6px; padding: 4px; width: 224px; flex: none; }
+  .switch a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; font: 700 1rem var(--text); text-decoration: none; color: #cfdcff; border-radius: 4px; }
   .switch a:hover { color: #fff; }
   .switch a[aria-current] { color: var(--deep) !important; }
-  .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); background: #fff; border-radius: 999px; view-transition-name: trade-thumb; }
+  .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); background: #fff; border-radius: 4px; view-transition-name: trade-thumb; }
   .switch[data-on='hvac'] .thumb { left: 50%; }
   header.site { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); border-radius: 0; }
   header.site .wrap { display: flex; align-items: center; gap: 24px; min-height: 80px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--deep); font-family: var(--display); line-height: 1; }
-  .brand b { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
-  .brand i { display: block; font-style: normal; font-weight: 600; font-size: 0.875rem; margin-top: 4px; color: var(--muted); }
+  .brand { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--deep); font-family: var(--display); line-height: 1; }
+  .brand b { display: block; font-size: 1.5rem; letter-spacing: -0.015em; }
+  .brand i { display: block; font-style: normal; font: 600 0.8125rem var(--text); margin-top: 5px; color: var(--muted); }
   .main { display: flex; gap: 4px; margin-left: auto; }
-  .main a { display: grid; place-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); text-decoration: none; font: 600 1rem var(--display); border-radius: 8px; }
+  .main a { display: grid; place-items: center; min-height: 44px; padding: 0 10px; color: var(--ink); text-decoration: none; font: 600 1rem var(--text); border-radius: 3px; }
   .main a:hover { background: var(--cold); }
   .main a[aria-current] { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue-line); border-radius: 0; }
   .acts { display: flex; gap: 10px; }
   .acts :global(.btn) { min-height: 48px; padding: 0 1.15em; font-size: 1rem; }
   .burger { display: none; }
-  @media (max-width: 1100px) {
-    .burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: var(--cold); border-radius: 12px; color: var(--deep); cursor: pointer; }
+  @media (max-width: 1240px) {
+    .burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: var(--cold); border-radius: var(--r); color: var(--deep); cursor: pointer; }
     .acts { margin-left: auto; }
-    .main { display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: 10px var(--gutter) 20px; border-bottom: 1px solid var(--rule); flex-direction: column; }
+    .only-m { display: grid !important; }
+    .main { max-height: calc(100dvh - 140px); overflow: auto; display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: 10px var(--gutter) 20px; border-bottom: 1px solid var(--rule); flex-direction: column; }
     .main.open { display: flex; }
-    .main a { justify-content: start; min-height: 54px; font-size: 1.25rem; padding: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+    .main a { justify-content: start; min-height: 50px; font-size: 1.125rem; padding: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
     .main a[aria-current] { box-shadow: none; }
   }
+  @media (max-width: 960px) { .top p { display: none; } }
   @media (max-width: 760px) {
     header.site .wrap { min-height: 68px; }
     .acts { display: none; }
     .burger { margin-left: auto; }
     .top .wrap { justify-content: center; }
-    .top p { display: none; }
+    .top p, .sub { display: none; }
     .switch { width: 100%; }
   }
 </style>

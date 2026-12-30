@@ -1,42 +1,41 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Art from '../../components/Art.astro';
-import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
 import CallBtn from '../../components/CallBtn.astro';
 import QuoteBtn from '../../components/QuoteBtn.astro';
 import PipeCta from '../../components/PipeCta.astro';
 import { site } from '../../data/site';
-import { getTrade, tradePaths } from '../../data/trades';
+import { getTrade, link, tradePaths } from '../../data/trades';
 export function getStaticPaths() { return tradePaths(); }
 const { trade } = Astro.props;
 const t = getTrade(trade);
-const groups = [{ k: 'hot', h: 'Urgent repairs', p: 'We take these calls at any hour. You hear the price before work starts.' }, { k: 'cold', h: 'Planned work', p: 'Written quotes are free, and they stay good for 30 days.' }];
+const groups = [{ k: 'hot', h: 'Repairs that can’t wait', p: 'We take these calls at any hour.' }, { k: 'cold', h: 'Work you can plan', p: 'Quotes are free, in writing, and good for 30 days.' }];
 ---
 <Base trade={trade} path="/services/" title={`${t.label} services in Lincoln, NE | ${site.name}`} description={t.servicesIntro}>
-  <PageHead title={trade === 'hvac' ? 'Heating and cooling services' : 'Plumbing services'} text={t.servicesIntro}><div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div></PageHead>
+  <PageHead title={trade === 'hvac' ? 'Heating and cooling services' : 'Plumbing services'} text={t.servicesIntro} photo={trade === 'hvac' ? 'line-set' : 'under-sink-hands'}><div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div></PageHead>
   {groups.map((g) => <section class={`band ${g.k}`}>
     <div class="wrap">
       <div class="head"><div><h2>{g.h}</h2><p class="lede">{g.p}</p></div></div>
       {t.services.filter((s) => s.line === g.k).map((s) => <article id={s.id}>
-        <div class="art"><Art scene={s.scene} alt="" /></div>
+        <Photo name={s.photo} pos={s.photo === 'toilet' ? '50% 100%' : undefined} sizes="(max-width: 760px) 100vw, 40vw" />
         <div>
           <h3>{s.name}</h3><p>{s.body}</p>
-          <ul>{s.includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
-          <div class="btns">{g.k === 'hot' ? <CallBtn label="Call now" /> : null}<QuoteBtn trade={trade} service={s.id} /></div>
+          <ul>{s.includes.map((i) => <li>{i}</li>)}</ul>
+          <div class="btns">{g.k === 'hot' && <CallBtn label="Call now" />}<QuoteBtn trade={trade} service={s.id} /></div>
         </div>
       </article>)}
+      {g.k === 'cold' && <p class="fin">Big job? <a href={link(t, '/financing/')}>You can spread out the cost.</a></p>}
     </div>
   </section>)}
   <PipeCta trade={trade} />
 </Base>
 <style>
-  .band.hot { background: #fff; --c: var(--red); } .band.cold { --c: var(--blue); }
-  article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-  article + article { margin-top: clamp(40px, 5vw, 68px); }
-  article:nth-of-type(even) .art { order: 2; }
-  .art { aspect-ratio: 4 / 3; border-radius: 28px; overflow: clip; } .art :global(.scene) { width: 100%; height: 100%; }
-  h3 { font-size: clamp(1.600rem, 2.600vw, 2.100rem); margin-bottom: 12px; }
-  ul { margin: 18px 0 26px; } li { display: flex; gap: 12px; align-items: center; padding: 5px 0; font-weight: 600; } li :global(svg) { color: var(--c); flex: none; }
-  @media (max-width: 760px) { article { grid-template-columns: 1fr; } article:nth-of-type(even) .art { order: 0; } }
+  .band.hot { background: #fff; }
+  article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 60px); align-items: start; border-top: 1px solid #b9c6ea; padding-block: 32px; }
+  article :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  h3 { font-size: 1.6rem; margin-bottom: 10px; } p { max-width: 40em; }
+  ul { margin: 14px 0 22px; list-style: disc; padding-left: 1.2em; } li { padding: 2px 0; }
+  .fin { border-top: 1px solid #b9c6ea; padding-top: 24px; font-size: 1.125rem; }
+  @media (max-width: 760px) { article { grid-template-columns: 1fr; } }
 </style>

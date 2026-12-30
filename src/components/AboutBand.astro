@@ -1,30 +1,22 @@
 ---
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
-import { site, towns } from '../data/site';
 import { getTrade, link } from '../data/trades';
 const { trade } = Astro.props;
-const t = getTrade(trade);
-const facts = [[String(site.founded), 'Serving Lincoln since'], ['24 hours', 'Phones answered'], ['2 trades', 'One crew, one number'], [`${towns.length} towns`, 'Covered from Lincoln']];
 ---
 <section class="about on-blue">
-  <svg class="flock" viewBox="0 0 520 260" aria-hidden="true">
-    {[[60, 150, 1], [170, 96, 1.200], [300, 50, 1.500], [350, 150, 1.100], [440, 206, 0.900]].map(([x, y, s]) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-46-20C-24-22-8-10 2 0 12-16 30-28 54-26 36-14 22 2 10 12L-8 12C-16 0-28-12-46-20z" fill="#a9c0fa" /><path d="M-8 6L-44 14-46 11-10 0z" fill="#fff" /><path d="M8 6L38 18 6 13z" fill="#fff" /><circle cx="-41" cy="12" r="3.500" fill="#ff5a47" /></g>)}
-  </svg>
-  <div class="wrap">
-    <div class="copy">
-      <h2>Named for a bird that always comes back</h2>
-      <p class="lede">Every spring, sandhill cranes return to Nebraska with their bright red crests. We liked the idea of a company you could count on the same way. Same crew, same phone number, year after year.</p>
-      <a class="more" href={link(t, '/about/')}>Meet the crew <Icon name="arrow" /></a>
-    </div>
-    <dl>{facts.map(([a, b]) => <div><dt>{b}</dt><dd>{a}</dd></div>)}</dl>
+  <div class="pic"><Photo name="cranes-corn" sizes="(max-width: 860px) 100vw, 50vw" pos="60% 40%" /></div>
+  <div class="txt">
+    <h2>Why a crane?</h2>
+    <p>Every March the sandhill cranes come through Nebraska by the hundred thousand, and we drive out to see them like everybody else. Red cap, long legs, back again the next year.</p>
+    <p>We drew ours with pipes for legs. Red for hot, blue for cold.</p>
+    <a class="more" href={link(getTrade(trade), '/about/')}>About us and the crew <Icon name="arrow" /></a>
   </div>
 </section>
 <style>
-  .about { position: relative; overflow: clip; padding-block: clamp(64px, 8vw, 116px); }
-  .copy { max-width: min(40rem, 60%); } .lede { margin: 18px 0; }
-  .flock { position: absolute; right: max(2vw, (100vw - 1300px) / 2); top: 44px; width: 34vw; max-width: 500px; }
-  dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 44px 0 0; border-top: 2px solid #3d53a6; padding-top: 26px; }
-  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-  dd { margin: 0; font: 700 clamp(1.600rem, 3vw, 2.500rem)/1.100 var(--display); letter-spacing: -0.020em; } dt { color: #cfdcff; margin-top: 4px; }
-  @media (max-width: 860px) { .copy { max-width: none; } .flock { position: static; width: 100%; max-width: 340px; margin: 0 var(--gutter) 24px; } dl { grid-template-columns: 1fr 1fr; } }
+  .about { display: grid; grid-template-columns: 1fr 1fr; }
+  .pic { position: relative; min-height: 440px; order: 2; } .pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .txt { align-self: center; padding: clamp(44px, 6vw, 88px) clamp(28px, 5vw, 80px) clamp(44px, 6vw, 88px) max(var(--gutter), (100vw - 1240px) / 2); }
+  p { margin-top: 16px; font-size: 1.125rem; } .more { margin-top: 14px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .pic { order: 0; min-height: 0; height: 60vw; max-height: 400px; } .txt { width: 100%; padding-inline: var(--gutter); } }
 </style>

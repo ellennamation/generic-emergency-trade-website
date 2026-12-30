@@ -1,0 +1,32 @@
+---
+// Urgent work on the left with the phone number, planned work on the right with the quote form.
+import CallBtn from './CallBtn.astro';
+import QuoteBtn from './QuoteBtn.astro';
+import { getTrade, link } from '../data/trades';
+const { trade } = Astro.props;
+const t = getTrade(trade);
+const cols = [
+  { k: 'hot', title: 'Can’t wait', sub: 'Call us. We’ll tell you when we can be there.' },
+  { k: 'cold', title: 'Can wait', sub: 'Send us the details and we’ll write you a price.' },
+];
+---
+<div class="lines">
+  {cols.map((c) => <section class={`is-${c.k}`}>
+    <h3>{c.title}</h3><p>{c.sub}</p>
+    <ul>{t.services.filter((s) => s.line === c.k).map((s) => <li><a href={`${link(t, '/services/')}#${s.id}`}><b>{s.name}</b>{s.short}</a></li>)}</ul>
+    {c.k === 'hot' ? <CallBtn /> : <QuoteBtn trade={trade} />}
+  </section>)}
+</div>
+<style>
+  .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); }
+  .is-hot { --c: #b92319; } .is-cold { --c: var(--blue); }
+  h3 { font-size: 1.6rem; color: var(--c); }
+  h3 + p { margin-top: 6px; }
+  ul { margin: 18px 0 26px; }
+  li { border-top: 1px solid #b9c6ea; }
+  li:last-child { border-bottom: 1px solid #b9c6ea; }
+  li a { display: block; padding: 15px 0; color: var(--ink); text-decoration: none; line-height: 1.5; }
+  li b { display: block; font-size: 1.125rem; }
+  li a:hover b { color: var(--c); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) { .lines { grid-template-columns: 1fr; } section > :global(.btn) { width: 100%; } }
+</style>

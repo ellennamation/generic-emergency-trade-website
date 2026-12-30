@@ -8,13 +8,13 @@ const hvac = getTrade(trade).key === 'hvac';
 ---
 <section class="taps cold">
   <div class="wrap">
-    <h2>Two ways to reach us</h2>
+    <h2>Call, or send us a note</h2>
     <div class="tap hot">
-      <p><b>{hvac ? 'No heat or no air?' : 'Water where it shouldn’t be?'}</b> Call now. Someone picks up at any hour.</p>
+      <p><b>{hvac ? 'No heat or no air?' : 'Water where it shouldn’t be?'}</b> Call. Somebody will answer.</p>
       <div class="run"><CallBtn /></div>
     </div>
     <div class="tap blue">
-      <p><b>Planning a project?</b> Tell us about it and get a written price within one business day.</p>
+      <p><b>Got a project in mind?</b> Tell us about it. We’ll have a written price to you within one business day.</p>
       <div class="run"><QuoteBtn trade={trade} /></div>
     </div>
   </div>
@@ -25,7 +25,7 @@ const hvac = getTrade(trade).key === 'hvac';
   .tap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 40px; }
   .tap + .tap { margin-top: 26px; }
   .tap p { grid-column: 1; max-width: 30em; font-size: 1.125rem; padding-bottom: 6px; }
-  .tap b { display: block; font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.01em; margin-bottom: 4px; }
+  .tap b { display: block; font: 700 1.5rem/1.2 var(--display); margin-bottom: 4px; }
   .run { grid-column: 1 / -1; position: relative; display: flex; }
   .run::before { content: ''; position: absolute; left: -50vw; right: 20px; top: 50%; height: var(--pipe); translate: 0 -50%; background: linear-gradient(var(--c1) 62%, var(--c2) 62%); }
   .run::after { content: ''; position: absolute; right: calc(var(--w) - 2px); top: 50%; translate: 0 -50%; width: 18px; height: 38px; border-radius: 5px; background: linear-gradient(90deg, #fff 60%, #c3d3fb 60%); }

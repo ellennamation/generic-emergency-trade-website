@@ -1,0 +1,67 @@
+---
+// Photo picker for the quote form. Previews stay in the visitor's browser.
+import Icon from './Icon.astro';
+---
+<div class="field up" id="uploader" data-max="5" data-mb="10">
+  <label for="photos">Photos <span>(optional)</span></label>
+  <p class="hint" id="photos-h">Up to 5. One from across the room and one up close helps us most.</p>
+  <div class="drop">
+    <input type="file" id="photos" name="photos" accept="image/*,.heic,.heif" multiple aria-describedby="photos-h photos-e" />
+    <p aria-hidden="true"><Icon name="camera" size={26} /><b>Add photos</b></p>
+  </div>
+  <p class="err" id="photos-e" role="alert" hidden></p>
+  <p class="sr" role="status" data-count></p>
+  <ul></ul>
+</div>
+<script>
+  const box = document.getElementById('uploader')!;
+  const input = box.querySelector('input')!;
+  const list = box.querySelector('ul')!;
+  const err = document.getElementById('photos-e')!;
+  const count = box.querySelector('[data-count]')!;
+  const max = Number(box.dataset.max), mb = Number(box.dataset.mb);
+  let files: File[] = [];
+  const isPhoto = (f: File) => f.type.startsWith('image/') || /\.hei[cf]$/i.test(f.name);
+
+  // Keep the real input in step, so a live form would post exactly what is shown.
+  const sync = () => { const d = new DataTransfer(); files.forEach((f) => d.items.add(f)); input.files = d.files; };
+  const draw = () => {
+    list.querySelectorAll('img').forEach((i) => URL.revokeObjectURL(i.src));
+    list.replaceChildren(...files.map((f) => {
+      const li = document.createElement('li'), img = new Image(), b = document.createElement('button');
+      img.alt = f.name;
+      // Some phones save HEIC, which many browsers can't show. Fall back to the file name.
+      img.onerror = () => { const s = document.createElement('span'); s.textContent = f.name; img.replaceWith(s); };
+      img.src = URL.createObjectURL(f);
+      b.type = 'button'; b.textContent = 'Remove'; b.setAttribute('aria-label', `Remove ${f.name}`);
+      b.addEventListener('click', () => { files = files.filter((x) => x !== f); err.hidden = true; sync(); draw(); input.focus(); });
+      li.append(img, b);
+      return li;
+    }));
+    count.textContent = files.length ? `${files.length} of ${max} photos added` : 'No photos added';
+  };
+  input.addEventListener('change', () => {
+    const picked = [...(input.files ?? [])].filter((n) => !files.some((f) => f.name === n.name && f.size === n.size && f.lastModified === n.lastModified));
+    const notes: string[] = [];
+    const ok = picked.filter((f) => {
+      if (!isPhoto(f)) { notes.push(`${f.name} isn’t a photo.`); return false; }
+      if (f.size > mb * 1024 * 1024) { notes.push(`${f.name} is over ${mb} MB.`); return false; }
+      return true;
+    });
+    if (files.length + ok.length > max) notes.push(`You can add ${max} photos. We kept the first ${max}.`);
+    files = [...files, ...ok].slice(0, max);
+    err.textContent = notes.join(' '); err.hidden = !notes.length;
+    sync(); draw();
+  });
+</script>
+<style>
+  .drop { position: relative; border: 2px dashed #6f7fb4; border-radius: var(--r); background: #f6f8ff; }
+  .drop:hover { background: var(--cold); }
+  .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .drop:has(:focus-visible) { outline: 3px solid var(--blue-line); outline-offset: 3px; }
+  .drop p { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 84px; color: var(--blue); }
+  ul:not(:empty) { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; margin-top: 14px; }
+  ul :global(img), ul :global(span) { width: 100%; height: 96px; object-fit: cover; display: block; background: var(--cold); font-size: 0.875rem; overflow-wrap: anywhere; }
+  ul :global(span) { padding: 10px; overflow: hidden; }
+  ul :global(button) { border: 0; background: none; padding: 0; min-height: 44px; font-weight: 600; font-size: 0.9375rem; color: var(--blue); text-decoration: underline; cursor: pointer; }
+</style>
