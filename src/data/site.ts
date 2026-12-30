@@ -9,7 +9,8 @@ export const site = {
   region: 'NE',
   founded: 2009,
   hvacSince: 2014,
-  phone: '(402) 555-0142',
+  phone: '(402) XXX-XXXX',
+  // Lets tap-to-call open the dialer in demos. 555-0100 to 555-0199 is reserved for fiction, so it reaches no one.
   phoneHref: 'tel:+14025550142',
   email: 'office@redcrest.example',
   street: '100 Sample Street',
