@@ -2,6 +2,7 @@
 import '@fontsource-variable/besley';
 import '@fontsource-variable/libre-franklin';
 import '../styles/global.css';
+import Notice from '../components/Notice.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
@@ -38,6 +39,7 @@ const schema = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <Notice />
     <Header trade={trade} path={path} />
     <main id="main"><slot /></main>
     <Footer trade={trade} />

@@ -10,15 +10,16 @@ const { trade } = Astro.props;
 const t = getTrade(trade);
 ---
 <div class="gw">
+  <p class="fake"><strong>These reviews are fake.</strong> The names, ratings and quotes are invented to show how a Google reviews section would look.</p>
   <div class="sum">
     <Google size={40} />
-    <div><p class="ttl">Google reviews</p><p class="score"><b>{site.rating}</b><Stars value={site.rating} size={22} /><span>{site.reviewCount} reviews</span></p></div>
+    <div><p class="ttl">Google reviews</p><p class="score"><b>{site.rating}</b><Stars value={site.rating} size={22} /><span>{site.reviewCount} reviews (sample)</span></p></div>
     <div class="nav"><button type="button" data-d="-1" aria-label="Previous reviews"><Icon name="prev" /></button><button type="button" data-d="1" aria-label="Next reviews"><Icon name="next" /></button></div>
   </div>
   <div class="track" tabindex="0" role="region" aria-label={`Customer reviews, ${t.label}`}>
     {t.reviews.slice(0, 7).map((r) => <ReviewCard r={r} />)}
   </div>
-  <p class="foot"><a class="more" href={link(t, '/reviews/')}>Read all {t.label === 'HVAC' ? 'HVAC' : 'plumbing'} reviews <Icon name="arrow" /></a><span class="small muted">Sample widget with invented reviews</span></p>
+  <p class="foot"><a class="more" href={link(t, '/reviews/')}>Read all {t.label === 'HVAC' ? 'HVAC' : 'plumbing'} reviews <Icon name="arrow" /></a></p>
 </div>
 <script>
   document.querySelectorAll('.gw').forEach((w) => {
@@ -34,6 +35,7 @@ const t = getTrade(trade);
   });
 </script>
 <style>
+  .fake { margin-bottom: 14px; }
   .sum { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 8px; padding: 20px 24px; }
   .ttl { font: 700 1.0625rem/1.2 var(--text); }
   .score { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; }

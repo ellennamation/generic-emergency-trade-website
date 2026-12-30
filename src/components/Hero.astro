@@ -19,7 +19,7 @@ const t = getTrade(trade);
       <h1>{t.hero.title}</h1>
       <p class="lede">{t.hero.text}</p>
       <div class="btns"><CallBtn /><QuoteBtn trade={trade} /></div>
-      <a class="rate" href={link(t, '/reviews/')}><Stars value={site.rating} /><span>{site.rating} on Google from {site.reviewCount} reviews</span></a>
+      <a class="rate" href={link(t, '/reviews/')}><Stars value={site.rating} /><span>{site.rating} from {site.reviewCount} reviews (made up)</span></a>
     </div>
   </div>
 </section>

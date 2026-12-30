@@ -52,7 +52,7 @@ const t = getTrade(trade);
   .switch a[aria-current] { color: var(--deep) !important; }
   .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); background: #fff; border-radius: 4px; view-transition-name: trade-thumb; }
   .switch[data-on='hvac'] .thumb { left: 50%; }
-  header.site { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); border-radius: 0; }
+  header.site { position: sticky; top: var(--note); z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); border-radius: 0; }
   header.site .wrap { display: flex; align-items: center; gap: 24px; min-height: 80px; }
   .brand { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--deep); font-family: var(--display); line-height: 1; }
   .brand b { display: block; font-size: 1.5rem; letter-spacing: -0.015em; }
@@ -68,7 +68,7 @@ const t = getTrade(trade);
     .burger { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: var(--cold); border-radius: var(--r); color: var(--deep); cursor: pointer; }
     .acts { margin-left: auto; }
     .only-m { display: grid !important; }
-    .main { max-height: calc(100dvh - 140px); overflow: auto; display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: 10px var(--gutter) 20px; border-bottom: 1px solid var(--rule); flex-direction: column; }
+    .main { max-height: calc(100dvh - 140px - var(--note)); overflow: auto; display: none; position: absolute; inset: 100% 0 auto; background: #fff; padding: 10px var(--gutter) 20px; border-bottom: 1px solid var(--rule); flex-direction: column; }
     .main.open { display: flex; }
     .main a { justify-content: start; min-height: 50px; font-size: 1.125rem; padding: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
     .main a[aria-current] { box-shadow: none; }

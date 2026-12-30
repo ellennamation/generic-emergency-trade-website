@@ -56,6 +56,6 @@ const next = [['Jo reads it', 'Usually the same day, always within one business 
   .lay { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
   .urgent { background: var(--hot); border-radius: var(--r); padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; } .urgent p { flex: 1 1 260px; } .urgent b { display: block; font: 700 1.250rem var(--display); }
   .send { min-height: 62px; font-size: 1.1875rem; padding: 0 2em; } .note { margin-top: 12px; }
-  aside { position: sticky; top: 112px; } aside h2 { font-size: 1.900rem; } ol { margin: 22px 0 30px; border-left: var(--pipe) solid var(--blue-line); padding-left: 24px; display: grid; gap: 22px; } .call .btn, .call :global(.btn) { margin-top: 14px; }
+  aside { position: sticky; top: calc(var(--note) + 112px); } aside h2 { font-size: 1.900rem; } ol { margin: 22px 0 30px; border-left: var(--pipe) solid var(--blue-line); padding-left: 24px; display: grid; gap: 22px; } .call .btn, .call :global(.btn) { margin-top: 14px; }
   @media (max-width: 900px) { .lay { grid-template-columns: 1fr; } aside { position: static; } } @media (max-width: 560px) { .send { width: 100%; } }
 </style>

@@ -36,7 +36,7 @@ const t = getTrade(trade);
     </div>
   </section>
   <section class="band cold">
-    <div class="wrap"><div class="head"><div><h2>What people say</h2></div><QuoteBtn trade={trade} /></div><GoogleReviews trade={trade} /></div>
+    <div class="wrap"><div class="head"><div><h2>Sample reviews</h2></div><QuoteBtn trade={trade} /></div><GoogleReviews trade={trade} /></div>
   </section>
   {trade === 'hvac' ? <TuneUps /> : <PipeAges />}
   <AboutBand trade={trade} />

@@ -29,7 +29,7 @@ const hvac = trade === 'hvac';
 <style>
   .alert .wrap { padding-block: 18px; font-size: 1.125rem; }
   .lay { display: grid; grid-template-columns: 3fr 8fr; gap: clamp(28px, 6vw, 88px); align-items: start; padding-block: clamp(44px, 6vw, 80px); }
-  nav { position: sticky; top: 112px; }
+  nav { position: sticky; top: calc(var(--note) + 112px); }
   nav li { border-top: 1px solid #b9c6ea; } nav li:last-child { border-bottom: 1px solid #b9c6ea; } nav a { display: block; padding: 13px 0; font-weight: 700; text-decoration: none; } nav a:hover { text-decoration: underline; }
   section + section { margin-top: 64px; padding-top: 56px; border-top: var(--pipe) solid var(--red-line); }
   ol { counter-reset: n; margin: 24px 0; display: grid; gap: 20px; }
