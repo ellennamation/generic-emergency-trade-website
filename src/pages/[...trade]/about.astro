@@ -25,18 +25,19 @@ const crew = [
   ['Jo Becker', 'Dispatch', 'Answers the phone during the day. Can talk you to your shut-off valve.'],
 ];
 ---
-<Base trade={trade} path="/about/" title={`About us | ${site.name}`} description="Six people and a shop in Lincoln. Plumbing since 2009, heating and cooling since 2014.">
-  <PageHead title="Six people and a shop in Lincoln" text={`Plumbing since ${site.founded}. Heating and cooling since ${site.hvacSince}.`} photo="van" pos="50% 78%" />
+<Base trade={trade} path="/about/" title={`About us | ${site.name}`} description="Redcrest is a fictional company. This is a sample website made for a portfolio.">
+  <PageHead title="Redcrest isn’t a real company" text="This is a sample website, made for a portfolio. It shows what a site for a plumbing and heating company in Lincoln, Nebraska could look like." photo="van" pos="50% 78%" />
   <section class="band">
     <div class="wrap story">
       <div>
-        <h2>How we got here</h2>
-        <p>Dana started Redcrest in {site.founded} with one van and a list of neighbors in Havelock who had bad pipes. For the first five years it was plumbing and nothing else.</p>
-        <p>People kept asking who to call about the furnace. Sam was the one we sent them to, so in {site.hvacSince} we asked Sam to come work with us. Now you can call one number for both.</p>
-        <p>We’ve stayed small on purpose. If you call twice, you’ll probably get the same person twice.</p>
+        <h2>What’s made up</h2>
+        <p>The company, its history, the crew, the jobs, the reviews and the license numbers are all invented. The photos are stock photos.</p>
+        <p>The phone number doesn’t reach anyone, and the forms don’t send anything. <strong>If you have a real emergency, please call a licensed plumber or heating company near you.</strong> If you smell gas, get outside and call 911.</p>
+        <h2 class="next">What’s real</h2>
+        <p>Lincoln and the towns around it. The cranes, too. You can try everything on the site: switch between plumbing and HVAC, look through the gallery, or fill out the quote form.</p>
         <QuoteBtn trade={trade} />
       </div>
-      <figure class="shot"><Photo name="tools" sizes="(max-width: 860px) 100vw, 45vw" /><figcaption>Nobody has ever put these back in order.</figcaption></figure>
+      <figure class="shot"><Photo name="tools" sizes="(max-width: 860px) 100vw, 45vw" /><figcaption>A stock photo. A real company would show its own shop here.</figcaption></figure>
     </div>
   </section>
   <section class="birds on-blue">
@@ -45,18 +46,19 @@ const crew = [
       <figure><div class="ours"><Crane /></div><figcaption>Ours</figcaption></figure>
       <div class="t"><h2>About the bird</h2>
         <p>Hundreds of thousands of sandhill cranes stop along the Platte every spring. If you’ve lived here a while, you’ve gone out in the cold before sunrise to watch them.</p>
-        <p>They have a red cap and very long legs. We turned the legs into a hot line and a cold line and put it on the vans. On this site, red buttons call us and blue ones ask for a quote.</p></div>
+        <p>They have a red cap and very long legs. For the logo, the legs became a hot line and a cold line. On this site, red buttons call us and blue ones ask for a quote.</p></div>
     </div>
   </section>
-  <section class="band"><div class="wrap"><h2>What to expect at your house</h2><ul class="habits">{habits.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div></section>
-  <section class="band cold"><div class="wrap"><h2>Who you’ll meet</h2>
+  <section class="band"><div class="wrap"><h2>What Redcrest would promise</h2><p class="lede">Sample copy, based on what good local companies tell their customers.</p><ul class="habits">{habits.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div></section>
+  <section class="band cold"><div class="wrap"><h2>The made-up crew</h2><p class="lede">None of these people exist. A real site would have names and photos here.</p>
     <ul class="crew">{crew.map(([n, r, d]) => <li><h3>{n}</h3><p class="role">{r}</p><p>{d}</p></li>)}</ul></div></section>
-  <section class="band"><div class="wrap lic"><div><h2>Licenses and warranty</h2><p>We pull the permit when a job needs one and meet the inspector ourselves. If something we did fails inside the warranty, we come back and fix it for nothing.</p></div><Plate /></div></section>
+  <section class="band"><div class="wrap lic"><div><h2>Licenses and warranty</h2><p><strong>These are placeholders.</strong> A real company would list its own. The sample copy reads: we pull the permit when a job needs one and meet the inspector ourselves. If something we did fails inside the warranty, we come back and fix it for nothing.</p></div><Plate /></div></section>
   <PipeCta trade={trade} />
 </Base>
 <style>
   .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
   .story p { margin: 16px 0; font-size: 1.125rem; } .story :global(.btn) { margin-top: 8px; }
+  .next { margin-top: 34px; } h2 + .lede { margin-top: 12px; }
   .birds .wrap { display: grid; grid-template-columns: 3fr 3fr 6fr; gap: clamp(16px, 2.5vw, 36px); align-items: end; padding-top: 56px; }
   .birds figure { margin: 0; display: flex; flex-direction: column-reverse; } .birds figcaption { padding-bottom: 10px; font-weight: 600; }
   .real, .ours { height: clamp(240px, 32vw, 430px); overflow: clip; } .real :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
